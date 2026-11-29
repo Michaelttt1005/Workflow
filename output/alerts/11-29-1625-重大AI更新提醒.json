@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-29T22:25:02.291152Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "11-29 | llama.cpp 新增 MiniCPM5 MoE 模型支持，本地推理生态再扩展",
+    "overview": "本期聚焦 llama.cpp 最新 release b12847，该版本正式加入 MiniCPM5 MoE 模型支持，并针对转换器、图优化、Metal 后端融合基线等做了配套调整。对于希望在本地或边缘设备上运行 MoE 架构模型的开发者，这是一次值得关注的更新。",
+    "checked_sources": [
+      "GitHub Release"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b12847 发布：新增 MiniCPM5 MoE 模型支持",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b12847，核心变更是为 MiniCPM5 MoE 模型增加推理支持。提交内容涵盖模型图定义、Hugging Face 转换器适配、tokenizer 设置对齐、DSpark 启动选项文档说明，以及 Metal 后端融合基线测试更新。该 PR 由社区贡献者提交，并标注 Assisted-by: Codex 辅助完成。",
+        "plain_explanation": "llama.cpp 是一个让大模型能在普通电脑、手机等设备上本地运行的推理引擎。MoE（混合专家）是一种模型结构，好比一个公司里有很多专家，每次任务只叫最相关的几位专家来处理，而不是全员上阵，因此能在保持能力的同时降低计算量。这次更新相当于给 llama.cpp 这个“万能播放器”新增了对 MiniCPM5 MoE 这种“新格式影片”的支持，让用户可以直接加载并运行该模型，而不需要等待第三方转换工具。",
+        "purpose": "解决 llama.cpp 此前无法直接加载和推理 MiniCPM5 MoE 模型的问题，让社区用户能在本地环境、Apple Silicon 设备及 Metal 后端上运行该 MoE 模型，同时保证转换器与 tokenizer 行为与官方发布一致，减少部署踩坑。",
+        "features": "1）新增 MiniCPM5 MoE 模型图与推理路径支持；2）转换器适配官方发布的 tokenizer 设置，并保留 HF BOS 配置；3）明确 DSpark 启动选项文档，默认未设置的 gating 采用 sigmoid；4）更新 Metal 融合基线测试，覆盖新模型在 Apple 芯片上的性能回归验证。",
+        "comparison": "候选摘要中未提供与其它模型或旧版本的速度、成本、精度对比数据，暂无可信公开对比数据。",
+        "who": "适合需要在本地或边缘设备部署 MoE 模型的开发者、使用 Apple Silicon 进行推理的团队、维护模型转换与量化流水线的工程师，以及关注 llama.cpp 生态兼容性的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b12847",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "开发者生态与数据工具",
+        "published": "11-29 12:11"
+      }
+    ],
+    "footer": "本期仅一条高可信官方 release；MiniCPM5 MoE 的实际性能与资源占用需以官方模型卡和本地实测为准。"
+  },
+  "candidate_count": 1
+}
