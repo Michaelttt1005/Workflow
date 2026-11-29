@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-29T14:52:53.522629Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "11-29 | llama.cpp WebGPU 后端修复量化权重缩放，NVFP4/Gemma 4 专家模型可跑在 GPU 上",
+    "overview": "本期聚焦 llama.cpp 的 WebGPU 后端更新：此前带权重缩放的量化矩阵乘（如 NVFP4 专家、Gemma 4 的 Q8_0 专家）会被拒绝在 GPU 上执行，被迫回退到 CPU。本次 release 通过新增 epilogue kernel 在 WebGPU 上应用权重缩放，并修正 MUL_MAT_ID 的 f32 累加，使这类量化模型能在浏览器/WebGPU 环境正确且高效地推理。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b12845"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b12845：WebGPU 后端支持 MUL_MAT/MUL_MAT_ID 权重缩放，修复 NVFP4 与 Gemma 4 专家推理",
+        "what": "这是 ggml-org/llama.cpp 的 GitHub Release b12845，核心变更是为 WebGPU 后端补上 MUL_MAT 和 MUL_MAT_ID 的权重缩放（weight scale）支持。自 #28898 起，带权重缩放的矩阵乘会被 supports_op 拒绝，导致 NVFP4 专家权重、Gemma 4 的 Q8_0 专家权重被放在主机内存并由 CPU 执行；本次更新在乘积之后用一个小型 epilogue kernel 应用缩放，做法与 Metal 后端一致，支持按张量、按输出通道、按专家、或按每个专家的输出通道缩放，MUL_MAT_ID 行对应的专家从 ids 读取，被跳过的槽位保持不变。同时把分块 MUL_MAT_ID kernel 的累加从 f16 改为 f32，与 MUL_MAT 保持一致。",
+        "plain_explanation": "很多大模型为了省显存会把权重压成 4 位或 8 位的整数，再配一个“缩放系数”把数值还原回真实大小。以前 WebGPU 后端看到这种带缩放系数的矩阵乘法就直接拒绝，只能把权重搬到 CPU 上算，速度很慢。这次更新相当于在 GPU 算完乘法后，再加一个很小的“收尾”步骤把缩放系数乘回去，于是这些压缩模型也能留在 GPU 上跑。另一个改动是累加精度：原来分块计算时用 16 位浮点累加，遇到 NVFP4 这种数值幅度很大的权重，未缩放的中间和会溢出；改成 32 位浮点累加后，像 Inkling 2 Mini 这样的真实 checkpoint 就不会算错了。",
+        "purpose": "解决 WebGPU 后端无法执行带权重缩放的量化矩阵乘的问题，避免 NVFP4 专家和 Gemma 4 的 Q8_0 专家被迫回退到 CPU，从而让浏览器/WebGPU 环境下的量化大模型推理既正确又高效；同时修正 MUL_MAT_ID 的累加精度，防止真实 checkpoint 上出现数值溢出。",
+        "features": "1）在 WebGPU 上为 MUL_MAT 和 MUL_MAT_ID 增加权重缩放 epilogue kernel，支持按张量、按输出通道、按专家、按每个专家的输出通道四种粒度；2）MUL_MAT_ID 按 ids 读取专家、跳过槽位保持原样；3）分块 MUL_MAT_ID kernel 改为 f32 累加，与 MUL_MAT 一致；4）激活缩放被忽略，与 CPU 和 Metal 后端行为保持一致。",
+        "comparison": "候选摘要明确提到：此前带权重缩放的 MUL_MAT/MUL_MAT_ID 会被 supports_op 拒绝并回退到 CPU；本次更新后可在 WebGPU 上执行。累加精度从 f16 改为 f32，修复了 NVFP4 权重在 Inkling 2 Mini 等真实 checkpoint 上未缩放和溢出的问题。未提供具体速度或成本数字，暂无可信公开对比数据。",
+        "who": "适合在浏览器或 WebGPU 环境部署量化大模型的开发者、维护 llama.cpp WebGPU 后端的贡献者、使用 NVFP4 或 Gemma 4 Q8_0 专家权重的推理团队，以及关注量化推理数值稳定性的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b12845",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "检索增强与向量模型",
+        "published": "11-29 07:30"
+      }
+    ],
+    "footer": "本期仅一条候选，信息均来自 llama.cpp 官方 release 说明；未提供的性能数字不做推测。"
+  },
+  "candidate_count": 1
+}
