@@ -4469,6 +4469,16 @@
       "first_seen_at": "2026-11-29T22:25:04.734564+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b12852|ggml-org/llama.cpp release b12852: ggml-cuda: add gcn hip sparse fattn (30370) assisted-by: chatgpt website",
+      "title": "ggml-org/llama.cpp release b12852: ggml-cuda: Add GCN HIP sparse fattn (30370) Assisted-by: ChatGPT Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12852",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-11-29T23:59:58+00:00",
+      "first_seen_at": "2026-11-30T05:39:56.695366+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
