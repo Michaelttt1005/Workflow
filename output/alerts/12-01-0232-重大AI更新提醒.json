@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-01T08:32:09.267713Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-01 | TensorFlow 2.22.0 发布：TensorBoard 默认依赖移除、新增 Python 3.14 与 CUDA 13 支持",
+    "overview": "本期只有一条值得立即关注的更新：TensorFlow 2.22.0 正式发布。这次版本包含破坏性变更——TensorBoard 不再随 TensorFlow 默认安装，使用 tf.summary.* 或 Keras 的 TensorBoard 回调的用户需要单独安装 tensorboard 包，否则会触发 ImportError。同时新增 Python 3.14 官方支持，并通过独立的 tensorflow-cuda13 包提供 CUDA 13.0 + cuDNN 9.12 的初步支持。",
+    "checked_sources": [
+      "GitHub Release: tensorflow/tensorflow v2.22.0"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "TensorFlow 2.22.0 发布：TensorBoard 依赖移除、支持 Python 3.14 与 CUDA 13",
+        "what": "TensorFlow 2.22.0 是 Google 深度学习框架 TensorFlow 的正式版本更新，属于 GitHub Release 形式的官方发布。该版本包含破坏性变更：TensorBoard 依赖不再默认包含在 TensorFlow 中，使用 tf.summary.* API 或 tf.keras.callbacks.TensorBoard 的用户需要单独执行 pip install tensorboard，否则 TensorFlow 会抛出 ImportError；同时在 tensorflow/c/experimental/filesystem/filesystem_interface.h 中移除了 TF_TransactionToken 及相关 API。功能方面，新增对 Python 3.14（cp314）在 Linux、macOS、Windows 上的官方支持，整体支持 Python 3.10–3.14；通过独立的 tensorflow-cuda13 包提供 CUDA 13.0 + cuDNN 9.12 的初步支持，默认 wheel 仍为 CUDA 12.5 + cuDNN 9.10；Intel oneDNN 升级至 v3.14.1，优化了卷积与转置内核；并将 keras 固定为稳定版 >= 3.12.0。",
+        "plain_explanation": "可以把 TensorFlow 理解成一套做机器学习的“工具箱”，TensorBoard 则是配套的“仪表盘”，用来可视化训练曲线、查看模型结构。过去装工具箱时会顺手把仪表盘一起装上，现在 2.22.0 把仪表盘拆出来单独卖：如果你的代码里调用了 tf.summary.* 记录日志，或者用 Keras 的 TensorBoard 回调，升级后必须再执行一次 pip install tensorboard，否则程序一启动就报 ImportError。另一个变化是“适配新硬件和新语言环境”：就像给工具箱新增了适配最新 Python 3.14 的接口，以及适配新显卡驱动 CUDA 13 的专用版本（需要装 tensorflow-cuda13 这个单独包），而默认版本仍面向 CUDA 12.5 环境。",
+        "purpose": "这次更新主要解决三类问题：一是让 TensorFlow 跟上 Python 3.14 生态，避免新环境用户无法安装；二是为使用 CUDA 13.0 + cuDNN 9.12 新驱动栈的用户提供可用路径，同时保留 CUDA 12.5 默认 wheel 以降低升级风险；三是通过 oneDNN 3.14.1 优化卷积和转置内核，提升 CPU 侧算子性能。对团队而言，最值得看的是破坏性变更：TensorBoard 依赖被移出默认安装，意味着现有 CI 流水线和训练脚本在升级后可能直接失败，需要提前在依赖清单中显式加入 tensorboard。",
+        "features": "1) 破坏性变更：TensorBoard 不再默认安装，tf.summary.* 与 tf.keras.callbacks.TensorBoard 需单独 pip install tensorboard，否则报 ImportError；2) 新增 Python 3.14（cp314）官方支持，覆盖 Linux、macOS、Windows，整体支持 Python 3.10–3.14；3) 新增 tensorflow-cuda13 包，初步支持 CUDA 13.0 + cuDNN 9.12，默认 wheel 保持 CUDA 12.5 + cuDNN 9.10；4) Intel oneDNN 升级至 v3.14.1，优化卷积与转置内核，并固定 keras >= 3.12.0。",
+        "comparison": "候选摘要中明确出现的对比信息包括：默认 wheel 仍为 CUDA 12.5 + cuDNN 9.10，而 CUDA 13.0 + cuDNN 9.12 通过独立的 tensorflow-cuda13 包提供初步支持；Python 支持范围从原有版本扩展到 3.10–3.14；oneDNN 从旧版本升级到 v3.14.1 并优化卷积与转置内核；keras 依赖固定为 >= 3.12.0。摘要未给出具体 benchmark 数值、速度提升百分比或成本对比，因此性能量化对比暂无可信公开对比数据。",
+        "who": "适合正在使用或维护 TensorFlow 训练与推理流水线的开发者、负责 CI/CD 与依赖管理的平台工程师、需要在 Python 3.14 新环境中部署模型的团队，以及使用 CUDA 13.0 + cuDNN 9.12 新驱动栈、希望尝试 tensorflow-cuda13 的 GPU 用户。对依赖 TensorBoard 做实验可视化的研究者和数据科学团队尤其需要关注，因为升级后必须显式安装 tensorboard 包，否则训练脚本会因 ImportError 中断。",
+        "link": "https://github.com/tensorflow/tensorflow/releases/tag/v2.22.0",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "11-30 12:02"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容均来自 TensorFlow 官方 GitHub Release；升级前建议先在测试环境验证 TensorBoard 依赖与 CUDA 版本兼容性。"
+  },
+  "candidate_count": 1
+}
