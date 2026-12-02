@@ -4489,6 +4489,56 @@
       "first_seen_at": "2026-12-01T08:32:11.727469+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/huggingface/transformers/releases/tag/v5.25.0|huggingface/transformers release v5.25.0: release v5.25.0 new model additions ergo amazon ergo is a frontier open-weight",
+      "title": "huggingface/transformers release v5.25.0: Release v5.25.0 New Model additions Ergo Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "source": "GitHub Release: huggingface/transformers",
+      "published_at": "2026-12-01T18:05:19+00:00",
+      "first_seen_at": "2026-12-02T07:28:00.212622+00:00",
+      "score": 10,
+      "alert_sent": true
+    },
+    {
+      "key": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/|reduce decision-model latency for agent security with nvidia groq 3 lpx",
+      "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
+      "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+      "source": "NVIDIA Developer Blog",
+      "published_at": "2026-12-01T19:58:05+00:00",
+      "first_seen_at": "2026-12-02T07:28:00.212660+00:00",
+      "score": 8,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b12921|ggml-org/llama.cpp release b12921: llama : refactor decision model api (33305) non-overlap version wip drop ggmlprecset ",
+      "title": "ggml-org/llama.cpp release b12921: llama : refactor decision model api (33305) non-overlap version wip drop ggmlprecset Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12921",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-02T07:05:33+00:00",
+      "first_seen_at": "2026-12-02T07:28:00.212688+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b12918|ggml-org/llama.cpp release b12918: ggml-cuda : optimize mmvq nwarps for pascal dp4a (25479) website",
+      "title": "ggml-org/llama.cpp release b12918: ggml-cuda : optimize mmvq nwarps for Pascal DP4A (25479) Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12918",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-02T04:14:42+00:00",
+      "first_seen_at": "2026-12-02T07:28:00.212714+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/|tlx.ops: bridging kernel research and real-world performance",
+      "title": "TLX.ops: Bridging Kernel Research and Real-World Performance",
+      "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/",
+      "source": "PyTorch Blog",
+      "published_at": "2026-12-01T13:45:53+00:00",
+      "first_seen_at": "2026-12-02T07:28:00.212739+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

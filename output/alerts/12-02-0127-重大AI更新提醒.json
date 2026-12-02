@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-02T07:27:57.615107Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-02 | Amazon Ergo 万亿参数开源模型进入 transformers，llama.cpp 重构决策模型 API，NVIDIA 推出面向智能体安全的低延迟方案",
+    "overview": "本期聚焦三条值得立即关注的更新：huggingface/transformers v5.25.0 正式纳入 Amazon Ergo 这一 1.1 万亿参数 MoE 开源权重模型，主打软件工程与智能体长任务；llama.cpp 发布 b12921，重构 decision model API 并移除 ggml_prec_set；NVIDIA 开发者博客介绍用 Groq 3 LPX 降低智能体安全场景下决策模型延迟。三者分别覆盖模型生态、本地推理框架与智能体安全基础设施。",
+    "checked_sources": [
+      "GitHub Release: huggingface/transformers v5.25.0",
+      "GitHub Release: ggml-org/llama.cpp b12921",
+      "NVIDIA Developer Blog",
+      "PyTorch Blog",
+      "GitHub Release: ggml-org/llama.cpp b12918"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "transformers v5.25.0 纳入 Amazon Ergo：1.1 万亿参数 MoE 开源权重模型，面向软件工程与智能体工作流",
+        "what": "huggingface/transformers 发布 v5.25.0，新增对 Amazon Ergo 的模型支持。Ergo 是 Amazon 推出的前沿开源权重模型，定位软件工程与智能体工作流，采用 1.1 万亿参数混合专家（MoE）架构，激活参数 55 亿，上下文窗口达 100 万 token，官方称其面向复杂、长时间运行的任务，同时兼顾速度与成本效率。该版本还新增 Aleph Alpha 的 Kolibri 1.1，延续 MoE 层与滑动窗口注意力层设计，并在前段使用稠密 MLP。",
+        "plain_explanation": "可以把 MoE 想成一家大公司里有上千名专家，但每个任务只叫醒最相关的几十位来干活，所以总人数（1.1 万亿参数）很多，实际每次出动的只有 55 亿参数，算力开销小得多。100 万 token 的上下文相当于一次能读完几百页代码库或一整套需求文档，再持续执行多步任务，比如自动改代码、跑测试、查资料并汇总报告。",
+        "purpose": "让使用 transformers 的开发者无需额外适配即可加载和调用 Ergo，把长上下文、智能体式软件工程能力接入现有训练与推理管线；同时补齐 Kolibri 1.1 等新模型支持，减少自研集成成本。",
+        "features": "1) 新增 Ergo 模型类与文档，支持从 Hugging Face 权重直接加载；2) 1.1 万亿参数 MoE、55 亿激活参数，兼顾容量与推理成本；3) 100 万 token 上下文窗口，适合长代码库与长流程任务；4) 同版本新增 Kolibri 1.1，保留 MoE 与滑动窗口注意力并改用稠密 MLP 前段。",
+        "comparison": "候选摘要仅给出 Ergo 的参数量、激活参数与上下文长度，并称其快速且成本高效，未提供与具体模型的 benchmark 或价格对比，暂无可信公开对比数据。",
+        "who": "适合需要长上下文代码智能体的软件工程团队、构建多步智能体工作流的产品团队，以及希望在 transformers 生态内评测或微调开源权重大模型的研究者。",
+        "link": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+        "score": "10",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-01 12:05"
+      },
+      {
+        "candidate_id": "3",
+        "title": "llama.cpp b12921 重构 decision model API：采用非重叠版本并移除 ggml_prec_set",
+        "what": "ggml-org/llama.cpp 发布构建 b12921，核心变更是重构 decision model API（PR #33305），采用 non-overlap 版本，并移除 ggml_prec_set 接口。该版本同时提供 macOS Apple Silicon、macOS Intel、iOS XCFramework 以及 Ubuntu x64/arm64/s390x 等平台的预编译二进制包。",
+        "plain_explanation": "llama.cpp 是让大模型在普通电脑和服务器上本地跑起来的开源推理框架。这次改动相当于把模型内部“做决策”的那层接口重新整理了一遍：旧接口里有些功能会互相重叠、容易冲突，新版本改成互不重叠的划分，并删掉了一个旧的精度设置入口 ggml_prec_set，让调用方按新规范接入，减少隐式行为。",
+        "purpose": "统一并简化 decision model 相关 API，降低接口重叠带来的维护与调用歧义，为后续本地推理与智能体决策能力扩展打基础；预编译包则方便各平台用户直接升级验证。",
+        "features": "1) 重构 decision model API，切换为非重叠（non-overlap）版本；2) 移除 ggml_prec_set，精简精度相关接口；3) 覆盖 macOS、iOS、Linux 多架构的预编译产物；4) 以 PR #33305 形式合入，便于追溯变更。",
+        "comparison": "候选摘要未给出重构前后的吞吐、延迟或内存对比，暂无可信公开对比数据。",
+        "who": "适合在本地或边缘设备部署大模型、直接调用 llama.cpp C/C++ 接口的开发者，以及维护基于 llama.cpp 的推理服务与智能体框架的工程团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b12921",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-02 01:05"
+      },
+      {
+        "candidate_id": "2",
+        "title": "NVIDIA 博客：用 Groq 3 LPX 降低智能体安全场景的决策模型延迟",
+        "what": "NVIDIA Developer Blog 发布文章，讨论如何借助 NVIDIA Groq 3 LPX 降低智能体安全（agent security）场景中决策模型的延迟。文章背景是智能体 AI 已在编码、深度研究等业务职能中承担实际工作，随之需要对智能体行为进行实时安全判定，而这类判定依赖低延迟的决策模型。",
+        "plain_explanation": "智能体像一名不停干活的员工，安全系统则像门口的保安，每一步动作都要快速判断“能不能做”。如果保安反应慢，员工就得排队等，整个流程被拖住。这篇文章讲的是用专用硬件与方案让“保安”的判断更快，从而在不牺牲安全的前提下让智能体持续高速运行。",
+        "purpose": "针对智能体在真实业务中执行长流程任务时安全判定成为瓶颈的问题，提供降低决策模型延迟的思路，帮助团队在编码智能体、深度研究智能体等场景中兼顾安全与响应速度。",
+        "features": "1) 面向智能体安全场景的决策模型延迟优化；2) 结合 NVIDIA Groq 3 LPX 的硬件与方案组合；3) 覆盖编码智能体、深度研究等实际业务负载；4) 强调在智能体执行链路中实时完成安全判定。",
+        "comparison": "候选摘要未披露具体延迟数值、吞吐或成本对比，暂无可信公开对比数据。",
+        "who": "适合构建生产级智能体平台、需要为智能体行为加实时安全护栏的工程团队，以及关注推理延迟与安全基础设施的架构师和研究者。",
+        "link": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+        "score": "8",
+        "source": "NVIDIA Developer Blog",
+        "type": "官方发布",
+        "topic": "智能体与开发者平台",
+        "published": "12-01 13:58"
+      }
+    ],
+    "footer": "本期条目均来自官方 release 与官方开发者博客；未在候选摘要中出现的 benchmark、价格与延迟数据一律未做推断。"
+  },
+  "candidate_count": 5
+}
