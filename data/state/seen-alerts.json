@@ -4549,6 +4549,16 @@
       "first_seen_at": "2026-12-03T09:41:56.535966+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/|how nvidia nim tuning delivers 2x throughput for open models",
+      "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "source": "NVIDIA Developer Blog",
+      "published_at": "2026-12-04T17:49:23+00:00",
+      "first_seen_at": "2026-12-05T00:28:51.212266+00:00",
+      "score": 8,
+      "alert_sent": true
     }
   ]
 }
