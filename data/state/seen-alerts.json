@@ -4559,6 +4559,16 @@
       "first_seen_at": "2026-12-05T00:28:51.212266+00:00",
       "score": 8,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/huggingface/transformers/releases/tag/v5.27.0|huggingface/transformers release v5.27.0: release v5.27.0 new model additions cohere asr v2 cohere asr v2 is a conformer",
+      "title": "huggingface/transformers release v5.27.0: Release v5.27.0 New Model additions Cohere ASR v2 Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and th",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "source": "GitHub Release: huggingface/transformers",
+      "published_at": "2026-12-07T17:05:26+00:00",
+      "first_seen_at": "2026-12-08T01:04:33.592746+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
