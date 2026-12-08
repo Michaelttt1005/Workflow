@@ -4569,6 +4569,16 @@
       "first_seen_at": "2026-12-08T01:04:33.592746+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0|vllm-project/vllm release v0.35.0: v0.35.0 highlights this release features 1709 commits from 571 contributors (193 new)",
+      "title": "vllm-project/vllm release v0.35.0: v0.35.0 Highlights This release features 1709 commits from 571 contributors (193 new)! New models: Kimi K3.1 Pro is now fully servable acr",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "source": "GitHub Release: vllm-project/vllm",
+      "published_at": "2026-12-08T11:07:57+00:00",
+      "first_seen_at": "2026-12-08T12:42:03.864512+00:00",
+      "score": 8,
+      "alert_sent": true
     }
   ]
 }

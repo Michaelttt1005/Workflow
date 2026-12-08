@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-08T12:42:01.712520Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-08 | vLLM v0.35.0 发布：1709 次提交，新增 Kimi K3.1 Pro、腾讯 HY4 等多款模型支持",
+    "overview": "vLLM 发布 v0.35.0 大版本，包含 1709 次提交、571 位贡献者，新增对 Kimi K3.1 Pro、腾讯 HY4/HY4 Flash、Thinking Machines Inkling 2 系列等多款模型的支持，并覆盖 NVIDIA Blackwell、AMD MI355X、ROCm 等硬件平台。该版本在多模态、投机解码、P/D 分离等推理能力上均有增强，是推理基础设施领域一次值得关注的重大更新。",
+    "checked_sources": [
+      "GitHub Release: vllm-project/vllm v0.35.0"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "vLLM v0.35.0 发布：新增 Kimi K3.1 Pro、腾讯 HY4 等多模型支持与多硬件平台适配",
+        "what": "vLLM 是面向大语言模型推理与部署的高吞吐开源服务框架，v0.35.0 是其最新大版本发布。该版本包含 1709 次提交、来自 571 位贡献者（其中 193 位为新贡献者），核心变化是新增对多款前沿模型的支持：Kimi K3.1 Pro 可在 NVIDIA Blackwell 与 AMD MI355X 上完整服务，并带有专用 decode、DCP、P/D 分离与 GQA DSpark 草稿；腾讯 HY4 与 HY4 Flash 支持多模态、DFly 投机解码及 ROCm MI355X；Thinking Machines Inkling 2 Small（594B-A17B、1M 上下文、DSpark）与 Inkling 2 Mini 覆盖 Blackwell、Hopper、Ada、Ampere 和 Rubin；此外还加入 NVIDIA Nemotron Shortcut、Nemotron Labs Diffusion 3B/8B、Liquid AI LFM3-Omni、MiniCPM5-15B-A2.5B、IBM Granite Docling、ShieldGemma 2 分类支持等。",
+        "plain_explanation": "可以把 vLLM 想象成一个“模型服务调度中心”：开发者把训练好的大模型交给它，它负责高效地把模型跑起来并对外提供接口。就像餐厅后厨要同时处理很多订单，vLLM 通过批处理、显存优化和投机解码等技巧，让同一块 GPU 能服务更多用户、响应更快。这次更新相当于后厨新增了多道新菜谱（新模型），还升级了灶台（新硬件平台），比如让 Kimi K3.1 Pro 这种大模型能在最新的 NVIDIA Blackwell 和 AMD MI355X 显卡上顺畅出餐，并且支持“P/D 分离”这种把预处理和生成拆开、分别优化的做法，类似把切菜和炒菜分给不同厨师，提高整体效率。",
+        "purpose": "解决大模型在生产环境部署时吞吐低、显存占用高、新模型适配慢的问题。对于希望用最新开源或闭源模型构建推理服务的团队，vLLM v0.35.0 提供了开箱即用的多模型、多硬件支持，减少自行适配和调优的成本，尤其适合需要在高并发下控制推理成本、并快速跟进新模型上线的场景。",
+        "features": "1）新增 Kimi K3.1 Pro 全量服务支持，覆盖 NVIDIA Blackwell 与 AMD MI355X，集成专用 decode、DCP、P/D 分离与 GQA DSpark 草稿；2）腾讯 HY4 与 HY4 Flash 支持多模态、DFly 投机解码及 ROCm MI355X 启用；3）Thinking Machines Inkling 2 Small（594B-A17B、1M 上下文、DSpark）与 Inkling 2 Mini 跨 Blackwell、Hopper、Ada、Ampere、Rubin 多平台支持；4）新增 NVIDIA Nemotron Shortcut、Nemotron Labs Diffusion 3B/8B、Liquid AI LFM3-Omni、MiniCPM5-15B-A2.5B、IBM Granite Docling、ShieldGemma 2 分类等模型与能力。",
+        "comparison": "候选摘要未提供与上一版本或其他推理框架的明确 benchmark、速度或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合需要部署大模型推理服务的平台工程师、MLOps 团队、推理优化研究者，以及使用 NVIDIA Blackwell、AMD MI355X、ROCm 等硬件并希望快速上线 Kimi K3.1 Pro、腾讯 HY4、Inkling 2 等新模型的开发团队。",
+        "link": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "多模态理解",
+        "published": "12-08 05:07"
+      }
+    ],
+    "footer": "本期仅基于 vLLM 官方 GitHub Release 候选源整理，未引入外部未经验证的数据；具体性能表现请以官方后续 benchmark 为准。"
+  },
+  "candidate_count": 1
+}
