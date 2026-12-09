@@ -4609,6 +4609,16 @@
       "first_seen_at": "2026-12-09T00:29:05.340950+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1|mlflow 3.18.1",
+      "title": "MLflow 3.18.1",
+      "url": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1",
+      "source": "GitHub Release: mlflow/mlflow",
+      "published_at": "2026-12-09T06:45:37+00:00",
+      "first_seen_at": "2026-12-09T14:04:09.296173+00:00",
+      "score": 8,
+      "alert_sent": true
     }
   ]
 }

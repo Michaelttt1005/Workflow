@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-09T14:04:07.111368Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-09 | MLflow 3.18.1 补丁发布：安全修复与推理批处理标记",
+    "overview": "本期聚焦 MLflow 3.18.1 补丁版本。该版本虽为小版本更新，但包含安全漏洞修复、依赖兼容性调整以及一项实验性推理批处理标记能力，对使用 MLflow 进行模型管理与部署的团队有实际影响。",
+    "checked_sources": [
+      "GitHub Release"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "MLflow 3.18.1 发布：修复多个安全漏洞并新增推理批处理标记",
+        "what": "MLflow 3.18.1 是 MLflow 的一个补丁版本，主要包含一项实验性功能增强、安全与依赖兼容性修复以及若干缺陷修复。具体包括：在 log_model 中新增实验性 inference 参数，用于记录模型是否支持批处理（inference.batchable）；升级 UI 依赖 probe-image-size 至 7.5.0 以修复 CVE-2026-134164；升级 papaparse 至 ^5.7.1 以修复 CVE-2026-127056；在 pyfunc 评分服务器中禁用 FastAPI 原生日志遥测，以修复 opentelemetry-api 1.46.0 导致的 500 错误；在 log_spans() 中按 request_id 顺序插入新 trace 以避免 trace_info_pk 死锁；对 AI Gateway 路由应用跨源请求阻断；以及保持 Assistant 会话目录等服务器基础设施修复。",
+        "plain_explanation": "可以把 MLflow 想象成一个管理机器学习模型从实验到上线的“仓库管理员”。这次 3.18.1 更新就像给仓库管理员打了一个补丁包：一方面修好了两个安全门锁（CVE-2026-134164 和 CVE-2026-127056），防止坏人利用旧锁漏洞进入；另一方面给模型贴了一个新标签，告诉系统“这个模型可以一次处理一批请求”，方便后续调度时决定是否批量处理。此外还修复了日志记录顺序导致的数据库死锁问题，以及评分服务器在特定依赖版本下返回 500 错误的问题。",
+        "purpose": "该版本主要解决三类问题：一是修复 UI 依赖中的已知安全漏洞，降低供应链风险；二是解决 pyfunc 评分服务器在 opentelemetry-api 1.46.0 下的 500 错误，提升服务稳定性；三是通过实验性 inference.batchable 标记，为模型部署时的批处理调度提供元数据支持。对于生产环境使用 MLflow 的团队，安全修复和稳定性修复值得尽快评估升级。",
+        "features": "1）实验性 inference 参数：在 log_model 时记录模型是否可批处理（inference.batchable），为推理调度提供依据；2）安全修复：升级 probe-image-size 至 7.5.0 修复 CVE-2026-134164，升级 papaparse 至 ^5.7.1 修复 CVE-2026-127056；3）稳定性修复：禁用 pyfunc 评分服务器中 FastAPI 原生日志遥测以兼容 opentelemetry-api 1.46.0，按 request_id 顺序插入 trace 避免死锁；4）AI Gateway 路由增加跨源请求阻断。",
+        "comparison": "暂无可信公开对比数据。候选摘要中未提供与前一版本或其他工具的 benchmark、速度或成本对比。",
+        "who": "适合使用 MLflow 进行模型实验管理、模型注册与部署的机器学习工程师、平台团队和数据科学家；尤其适合在生产环境运行 MLflow 评分服务器或 AI Gateway 的团队，以及关注依赖安全漏洞修复的运维与安全人员。",
+        "link": "https://github.com/mlflow/mlflow/releases/tag/v3.18.1",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-09 00:45"
+      }
+    ],
+    "footer": "本期仅一条候选，已按补丁版本的实际影响整理；建议生产用户关注安全修复与评分服务器兼容性。"
+  },
+  "candidate_count": 1
+}
