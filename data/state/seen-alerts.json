@@ -4579,6 +4579,36 @@
       "first_seen_at": "2026-12-08T12:42:03.864512+00:00",
       "score": 8,
       "alert_sent": true
+    },
+    {
+      "key": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/|bringing health ai to the edge with medgemma 2",
+      "title": "Bringing Health AI to the Edge with MedGemma 2",
+      "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+      "source": "Google Developers Blog",
+      "published_at": "2026-12-09T00:28:37.176204+00:00",
+      "first_seen_at": "2026-12-09T00:29:05.340864+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083|ggml-org/llama.cpp release b13083: ggml-alloc: reuse view parents in place (34030) the view parent branch of ggmlgallocr",
+      "title": "ggml-org/llama.cpp release b13083: ggml-alloc: reuse view parents in place (34030) The view parent branch of ggmlgallocrallocatenode has been dead since the allocator assigns",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-08T21:04:54+00:00",
+      "first_seen_at": "2026-12-09T00:29:05.340912+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13077|ggml-org/llama.cpp release b13077: cuda: sparse flash attention decode for a q80 k/v cache (33682) qwen4exp : attend to ",
+      "title": "ggml-org/llama.cpp release b13077: CUDA: sparse flash attention decode for a q80 K/V cache (33682) qwen4exp : attend to the selected cells as K/V rows at decode At decode QSA",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13077",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-08T15:26:17+00:00",
+      "first_seen_at": "2026-12-09T00:29:05.340950+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
