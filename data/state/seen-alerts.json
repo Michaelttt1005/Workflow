@@ -4619,6 +4619,26 @@
       "first_seen_at": "2026-12-09T14:04:09.296173+00:00",
       "score": 8,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13129|ggml-org/llama.cpp release b13129: cuda: fuse the inkling 2 relative-position bias (33726) cuda: fuse the inkling 2 rela",
+      "title": "ggml-org/llama.cpp release b13129: CUDA: fuse the Inkling 2 relative-position bias (33726) CUDA: fuse the Inkling 2 relative-position bias CUDA: check dst in the rel-bias fu",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13129",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-09T21:51:03+00:00",
+      "first_seen_at": "2026-12-10T06:02:07.229199+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3d%3d1.9.3|langchain-core==1.9.3",
+      "title": "langchain-core==1.9.3",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3",
+      "source": "GitHub Release: langchain-ai/langchain",
+      "published_at": "2026-12-09T19:30:08+00:00",
+      "first_seen_at": "2026-12-10T06:02:07.229255+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
