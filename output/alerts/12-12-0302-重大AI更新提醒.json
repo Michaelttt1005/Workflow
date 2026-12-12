@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-12T09:02:17.786785Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-12 | LangChain 发布 langchain-openai 1.8.9，默认要求 finish signal 并更新测试模型",
+    "overview": "本期聚焦 LangChain 官方发布的 langchain-openai 1.8.9 版本。该版本在 OpenAI 自有 API 上默认要求 finish signal，以提升智能体流程的可靠性；同时替换了已退役的 gpt-5-nano 集成测试模型，并提升了 LangSmith 与 LangGraph SDK 的最低版本要求。对于使用 LangChain 构建 OpenAI 应用的开发者，这是一次值得关注的兼容性与行为变更。",
+    "checked_sources": [
+      "GitHub Release: langchain-ai/langchain releases/tag/langchain-openai==1.8.9"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "langchain-openai 1.8.9 发布：默认要求 finish signal，替换退役测试模型",
+        "what": "langchain-openai 是 LangChain 生态中用于对接 OpenAI API 的官方集成包，1.8.9 版本包含多项测试与行为调整：在 OpenAI 自有 API 上默认要求 finish signal；将 test_tool_use 固定到 Chat Completions；替换已退役的 gpt-5-nano 集成测试模型；提升 LangSmith 和 LangGraph SDK 的最低版本要求。",
+        "plain_explanation": "可以把 finish signal 想象成快递的“签收确认”：以前调用 OpenAI 接口时，即使回复没有明确结束，程序也可能继续往下走；现在默认要求模型明确给出结束信号，避免智能体在没收到完整回复时就误以为任务完成。例如，一个自动订票助手如果没收到“结束”信号就继续执行下一步，可能重复下单；新版本会先确认回复完整再继续。",
+        "purpose": "解决 OpenAI API 调用中因缺少明确结束信号而导致的智能体流程不可靠问题，同时清理已退役模型的测试依赖，并确保与 LangSmith、LangGraph SDK 的版本兼容性，降低生产环境中的隐性故障风险。",
+        "features": "1）在 OpenAI 自有 API 上默认要求 finish signal，提升智能体流程的确定性；2）将 test_tool_use 测试固定到 Chat Completions，避免测试因接口差异而波动；3）替换已退役的 gpt-5-nano 集成测试模型，保持测试有效性；4）提升 LangSmith 与 LangGraph SDK 最低版本要求，保证依赖一致性。",
+        "comparison": "候选摘要中未提供与旧版本或其他集成包的 benchmark、速度或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合使用 LangChain 构建 OpenAI 应用的开发者、维护智能体工作流的团队，以及需要确保测试稳定性和依赖兼容性的平台工程师。",
+        "link": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-11 18:52"
+      }
+    ],
+    "footer": "本期仅基于候选中的 GitHub Release 信息整理，未引入外部数据；建议升级前检查 LangSmith 与 LangGraph SDK 版本要求。"
+  },
+  "candidate_count": 1
+}

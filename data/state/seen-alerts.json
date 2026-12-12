@@ -4639,6 +4639,16 @@
       "first_seen_at": "2026-12-10T06:02:07.229255+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3d%3d1.8.9|langchain-openai==1.8.9",
+      "title": "langchain-openai==1.8.9",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+      "source": "GitHub Release: langchain-ai/langchain",
+      "published_at": "2026-12-12T00:52:04+00:00",
+      "first_seen_at": "2026-12-12T09:02:19.663137+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
