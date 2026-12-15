@@ -4649,6 +4649,26 @@
       "first_seen_at": "2026-12-12T09:02:19.663137+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13344|ggml-org/llama.cpp release b13344: cuda : widen moe mmq tiles on blackwell (34769) co-authored-by: xuan son nguyen websi",
+      "title": "ggml-org/llama.cpp release b13344: cuda : widen MoE MMQ tiles on Blackwell (34769) Co-authored-by: Xuan Son Nguyen Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13344",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-15T20:50:23+00:00",
+      "first_seen_at": "2026-12-15T21:04:17.650906+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13340|ggml-org/llama.cpp release b13340: cuda : faster bf16 rmsnorm for rows of 2049-4096 values (33137) website",
+      "title": "ggml-org/llama.cpp release b13340: cuda : faster BF16 RMSNORM for rows of 2049-4096 values (33137) Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13340",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-15T19:41:56+00:00",
+      "first_seen_at": "2026-12-15T21:04:17.650951+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

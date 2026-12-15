@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-15T21:04:14.117791Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-15 | llama.cpp 两项 CUDA 推理内核优化：MoE 与 BF16 RMSNorm",
+    "overview": "本期聚焦 llama.cpp 在同一天发布的两项 CUDA 内核优化：一项针对 Blackwell 架构放宽 MoE MMQ 分块，另一项加速 2049–4096 长度行的 BF16 RMSNorm。两者都属于推理基础设施层面的性能改进，适合关注本地推理与 GPU 内核调优的开发者跟踪。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13344",
+      "GitHub Release: ggml-org/llama.cpp b13340"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13344：在 Blackwell 上放宽 MoE MMQ 分块以优化 CUDA 推理",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13344，核心变更是 CUDA 后端针对 Blackwell 架构放宽 MoE（混合专家）路径中 MMQ 的分块（tile）尺寸，并附带 macOS/iOS、Linux 等多平台预编译产物。",
+        "plain_explanation": "可以把 MoE 模型想成一家有很多专家的公司，每次提问只叫醒其中几位专家干活。MMQ 是 llama.cpp 在 GPU 上做低精度矩阵乘法的内核，分块尺寸就像给每位专家分配的工位大小。Blackwell 显卡的硬件特性允许更大的工位，于是这次改动把工位放宽，让一次能处理更多数据，减少调度和搬运的开销，从而让 MoE 模型在 Blackwell 上跑得更顺。",
+        "purpose": "解决 MoE 模型在 Blackwell GPU 上使用 MMQ 内核时因分块偏小导致的并行度不足与额外开销问题，提升本地推理效率，同时通过官方 release 提供可直接下载的多平台二进制包，降低部署门槛。",
+        "features": "1）针对 Blackwell 架构调整 MoE 路径的 MMQ tile 宽度；2）改动位于 CUDA 后端，属于推理内核级优化；3）release 同时提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64/s390x 等预编译产物；4）附带 attestations 校验信息，便于验证构建来源。",
+        "comparison": "暂无可信公开对比数据：候选摘要仅说明放宽 MoE MMQ tiles，未给出吞吐、延迟或显存占用的具体 benchmark 数字。",
+        "who": "适合在 Blackwell 系列 GPU 上部署 MoE 大模型（如各类稀疏专家模型）的推理工程师、本地部署爱好者，以及维护 llama.cpp CUDA 后端的贡献者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13344",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-15 14:50"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13340：加速 2049–4096 长度行的 BF16 RMSNorm CUDA 内核",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13340，核心变更是为行长度在 2049 到 4096 个数值之间的 BF16 RMS_NORM 提供更快的 CUDA 实现，并同样附带多平台预编译产物。",
+        "plain_explanation": "RMSNorm 是 Transformer 模型里几乎每层都要做的一次“归一化”，类似把一长串数字按整体强度缩放，避免数值忽大忽小。模型隐藏维度常见 2048、3072、4096 等，这些长度正好落在 2049–4096 区间附近。此前这段长度的 BF16 归一化在 GPU 上可能没有专门优化，这次为它写了更快的 CUDA 内核，相当于给模型每层都要重复成千上万次的小步骤提速。",
+        "purpose": "解决 BF16 精度下中等长度行（2049–4096）的 RMSNorm 在 CUDA 上缺少针对性优化的问题，减少每层归一化的耗时，对隐藏维度落在该区间的模型推理有直接收益。",
+        "features": "1）专门优化行长度为 2049–4096 的 BF16 RMS_NORM；2）实现位于 CUDA 后端，属于算子级性能改进；3）release 提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64/s390x 等预编译包；4）附带 attestations 校验信息。",
+        "comparison": "暂无可信公开对比数据：候选摘要只说明“faster BF16 RMS_NORM”，未提供加速比、延迟或吞吐的具体数值。",
+        "who": "适合使用 BF16 精度在 NVIDIA GPU 上运行隐藏维度为 2048–4096 级别模型的推理开发者、做 CUDA 算子调优的研究者，以及关注 llama.cpp 性能演进的工程团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13340",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-15 13:41"
+      }
+    ],
+    "footer": "以上两条均为 llama.cpp 官方 release 中的 CUDA 内核优化，候选摘要未给出具体性能数字，实际收益需以本地 benchmark 为准。"
+  },
+  "candidate_count": 2
+}
