@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-16T19:45:02.492089Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-16 | llama.cpp v1.2.0 发布：新增多款模型支持并重构 MoE 缓存与 llama-server 服务模式",
+    "overview": "本期聚焦 llama.cpp v1.2.0 官方发布。该版本一次性加入 clef-2、Cohere Transcribe 2.0、NVIDIA Nemotron 3.5 Decision 8B BF16 与 DSpark drafts 等模型支持，同时扩展 MoE 缓存、引入 llama-server 服务模式与 .sock 控制端点，并重做 Llama Chat 的 MCP 集成与设置界面，对本地推理与开发者工具链影响较大。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp v1.2.0"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp v1.2.0 发布：新增 clef-2、Cohere Transcribe 2.0、Nemotron 3.5 Decision 8B 等模型支持，并扩展 MoE 缓存与 llama-server 服务模式",
+        "what": "这是 ggml-org/llama.cpp 的 v1.2.0 官方 release。llama.cpp 是用 C/C++ 实现的本地大模型推理框架，本次版本新增 clef-2、Cohere Transcribe 2.0、NVIDIA Nemotron 3.5 Decision 8B BF16 以及 Spark 2.5 的 DSpark drafts 支持，把 Kolibri 重命名为 Bienenelfe，并扩展 MoE 缓存（加入 in-graph expert lookup、pipelined direct I/O，以及在 decode 阶段复用 prefill scratch space），同时让 draft context 与 target 共享 compute buffers。此外新增 llama-server 服务模式与 .sock 控制端点、llama service 命令、--no-chat-input-special 参数和 /models/unload?wait=1 接口，多模态图像解码迁移到 Wuffs，新增 Reverb、Phonon、Fish Audio TTS 模型，并重做 Llama Chat（MCP 作为内置扩展、侧边栏与设置改版、工具权限模式、自动压缩、Hugging Face 登录），ggml 升级到 v1.3.0。",
+        "plain_explanation": "可以把 llama.cpp 理解成一台“本地模型发动机”：它不负责训练模型，而是把已经训练好的模型装进你的电脑或服务器里跑起来。这次更新相当于给发动机同时换上了几种新燃料接口——比如能直接跑 Cohere Transcribe 2.0 这类语音转写模型、NVIDIA Nemotron 3.5 Decision 8B 这类决策模型，以及 clef-2 等新模型，不用再等第三方适配。MoE 缓存扩展则像给仓库加了更聪明的取货通道：MoE 模型每次只激活部分“专家”，新版本在计算图内直接查专家、用流水线式直接 I/O 搬运数据，并在解码时复用预填充阶段的临时空间，减少重复搬运和内存占用。llama-server 服务模式加 .sock 控制端点，则像给发动机装了一个本地控制面板，其他程序可以通过 socket 发指令启停、卸载模型，而不必反复重启进程。",
+        "purpose": "解决本地与自托管推理中“新模型适配慢、MoE 模型显存与 I/O 开销高、服务化控制不便、聊天前端能力弱”这几类问题。对需要把大模型跑在自己机器或私有服务器上的团队来说，这个版本让更多新模型开箱可用，并通过 MoE 缓存优化与服务模式降低部署和运维成本，同时把 MCP 工具调用、权限控制和自动压缩等智能体能力直接内置到 Llama Chat 中。",
+        "features": "1）新增 clef-2、Cohere Transcribe 2.0、NVIDIA Nemotron 3.5 Decision 8B BF16 与 DSpark drafts 模型支持，并将 Kolibri 重命名为 Bienenelfe；2）MoE 缓存扩展：in-graph expert lookup、pipelined direct I/O、decode 阶段复用 prefill scratch space，draft context 与 target 共享 compute buffers；3）llama-server 服务模式与 .sock 控制端点、llama service 命令、--no-chat-input-special 参数、/models/unload?wait=1 接口；4）多模态图像解码迁移到 Wuffs，新增 Reverb、Phonon、Fish Audio TTS 模型，Llama Chat 内置 MCP 扩展并加入工具权限模式、自动压缩与 Hugging Face 登录，ggml 升级至 v1.3.0。",
+        "comparison": "候选摘要未给出与上一版本或其他推理框架的 benchmark、速度或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合在本地或私有环境部署大模型的开发者与运维团队、需要跑 MoE 架构模型并关注显存与 I/O 效率的研究者、希望用 llama-server 做服务化封装的工程团队，以及需要在 Llama Chat 中使用 MCP 工具调用与权限控制的智能体应用开发者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-16 04:52"
+      }
+    ],
+    "footer": "本期仅收录 1 条高可信官方 release；所有信息均来自候选摘要，未做额外推断。"
+  },
+  "candidate_count": 1
+}

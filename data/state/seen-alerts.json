@@ -4689,6 +4689,16 @@
       "first_seen_at": "2026-12-16T09:41:10.032308+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0|ggml-org/llama.cpp release v1.2.0: overview llama.cpp v1.2.0 adds clef-2, cohere transcribe 2.0, nvidia nemotron 3.5 dec",
+      "title": "ggml-org/llama.cpp release v1.2.0: Overview llama.cpp v1.2.0 adds clef-2, Cohere Transcribe 2.0, NVIDIA Nemotron 3.5 Decision 8B BF16 and DSpark drafts for Spark 2.5, renames",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-16T10:52:54+00:00",
+      "first_seen_at": "2026-12-16T19:45:04.502014+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
