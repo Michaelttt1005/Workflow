@@ -4669,6 +4669,26 @@
       "first_seen_at": "2026-12-15T21:04:17.650951+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13361|ggml-org/llama.cpp release b13361: cuda : fuse a bf16 residual into mmvq/mmvf (33381) cuda : fuse a bf16 residual into m",
+      "title": "ggml-org/llama.cpp release b13361: cuda : fuse a BF16 residual into MMVQ/MMVF (33381) cuda : fuse a BF16 residual into MMVQ/MMVF cuda : read a BF16 bias through xbias with a",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13361",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-16T06:00:33+00:00",
+      "first_seen_at": "2026-12-16T09:41:10.032216+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13357|ggml-org/llama.cpp release b13357: cuda : keep mulmatid tiles contiguous per expert (34805) signed-off-by: ynankani webs",
+      "title": "ggml-org/llama.cpp release b13357: cuda : keep MULMATID tiles contiguous per expert (34805) Signed-off-by: ynankani Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13357",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-15T23:00:21+00:00",
+      "first_seen_at": "2026-12-16T09:41:10.032308+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
