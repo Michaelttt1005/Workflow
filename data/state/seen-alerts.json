@@ -4719,6 +4719,36 @@
       "first_seen_at": "2026-12-17T14:55:01.780834+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432|ggml-org/llama.cpp release b13432: cuda, ggml : fix compiler warnings (34896) cuda : fix unused variable warnings",
+      "title": "ggml-org/llama.cpp release b13432: cuda, ggml : fix compiler warnings (34896) cuda : fix unused variable warnings",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-17T18:27:43+00:00",
+      "first_seen_at": "2026-12-17T20:13:53.208601+00:00",
+      "score": 8,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0|pytorch 2.16.0 release",
+      "title": "PyTorch 2.16.0 Release",
+      "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0",
+      "source": "GitHub Release: pytorch/pytorch",
+      "published_at": "2026-12-17T17:10:21+00:00",
+      "first_seen_at": "2026-12-17T20:13:53.208665+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/|cut diffusion model latency on rtx gpus with torch-tensorrt-rtx",
+      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "source": "NVIDIA Developer Blog",
+      "published_at": "2026-12-17T16:00:00+00:00",
+      "first_seen_at": "2026-12-17T20:13:53.208722+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
