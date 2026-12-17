@@ -4699,6 +4699,26 @@
       "first_seen_at": "2026-12-16T19:45:04.502014+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418|ggml-org/llama.cpp release b13418: cuda: avoid j=32 mmq register spills on rdna3 (31751) hip : avoid rdna3 mmq spills in",
+      "title": "ggml-org/llama.cpp release b13418: CUDA: avoid J=32 MMQ register spills on RDNA3 (31751) hip : avoid RDNA3 MMQ spills in the J=32 kernel hip : use a constexpr unroll count f",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-17T14:19:32+00:00",
+      "first_seen_at": "2026-12-17T14:55:01.780770+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13417|ggml-org/llama.cpp release b13417: cuda : support noncontiguous inputs for argmax and cross entropy loss (34591) cuda : ",
+      "title": "ggml-org/llama.cpp release b13417: cuda : support noncontiguous inputs for argmax and cross entropy loss (34591) cuda : support noncontiguous inputs for argmax and cross entr",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13417",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-17T12:52:12+00:00",
+      "first_seen_at": "2026-12-17T14:55:01.780834+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

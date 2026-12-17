@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-17T14:54:59.772792Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-17 | llama.cpp 连续发布两项 GPU 推理内核优化",
+    "overview": "llama.cpp 今日发布两个版本，分别针对 RDNA3 架构的 MMQ 寄存器溢出问题以及 CUDA 后端对非连续输入的支持进行修复与增强。这两项更新直接影响本地大模型推理的稳定性和算子兼容性，对使用 AMD GPU 或 CUDA 进行推理的开发者具有较高参考价值。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13418",
+      "GitHub Release: ggml-org/llama.cpp b13417"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13418：修复 RDNA3 上 J=32 MMQ 内核寄存器溢出",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release b13418，核心变更是在 CUDA 与 HIP 后端中避免 RDNA3 架构上 J=32 MMQ（矩阵乘量化）内核的寄存器溢出，并为 J=32 MMQ 循环引入 constexpr 展开计数。该版本同时提供 macOS/iOS、Linux 等多平台预编译二进制包。",
+        "plain_explanation": "可以把 GPU 的寄存器想象成工人手边的小抽屉，抽屉数量有限。MMQ 内核在 RDNA3 上处理 J=32 这种分块时，需要同时放太多临时数据，抽屉不够用就只能把东西临时搬到更慢的显存里，这就是“寄存器溢出”，会拖慢推理速度。本次更新相当于重新整理工作台，让工人不用频繁往返仓库，从而减少卡顿。",
+        "purpose": "解决 AMD RDNA3 显卡在运行 llama.cpp 量化矩阵乘内核时因寄存器溢出导致的性能下降问题，提升本地大模型推理在 RDNA3 硬件上的执行效率与稳定性。",
+        "features": "1）在 CUDA 与 HIP 后端中避免 RDNA3 上 J=32 MMQ 内核的寄存器溢出；2）为 J=32 MMQ 循环使用 constexpr 展开计数，减少运行时开销；3）随版本提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64 等多平台预编译包，便于直接部署。",
+        "comparison": "候选摘要未给出具体的速度提升百分比或与旧版本的 benchmark 对比数据，暂无可信公开对比数据。",
+        "who": "适合在 AMD RDNA3 显卡上部署 llama.cpp 进行本地大模型推理的开发者、推理基础设施工程师，以及关注 GPU 内核性能优化的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-17 08:19"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13417：CUDA 后端支持 argmax 与交叉熵损失的非连续输入",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release b13417，核心变更是让 CUDA 后端的 argmax 和 cross entropy loss 算子支持非连续（noncontiguous）输入，同时为 CPU 后端补充非连续输入支持，并修复 WebGPU 的 _supports_op 判断逻辑。",
+        "plain_explanation": "在张量计算中，数据有时不是按顺序紧挨着存放的，比如只取一个大矩阵的某几列，这时数据在内存里是“跳着”的，称为非连续输入。以前 CUDA 上的 argmax 和交叉熵损失遇到这种输入可能无法正确处理，需要先复制一份连续数据，既慢又占显存。本次更新让这些算子直接读取跳着存放的数据，就像快递员按门牌号直接取件，不必先把整条街的包裹重新排一遍。",
+        "purpose": "扩展 llama.cpp 在 CUDA 与 CPU 后端对非连续张量输入的支持，避免因输入布局不连续而触发额外拷贝或算子不支持错误，提升训练与推理相关算子的兼容性和执行效率。",
+        "features": "1）CUDA 后端的 argmax 支持非连续输入；2）CUDA 后端的 cross entropy loss 支持非连续输入；3）CPU 后端同步支持非连续输入；4）修复 WebGPU 的 _supports_op 判断，使算子支持检测更准确。",
+        "comparison": "候选摘要未提供与旧版本或其他框架的速度、显存占用对比数据，暂无可信公开对比数据。",
+        "who": "适合使用 llama.cpp 进行模型微调、损失计算或自定义推理流程的开发者，以及需要跨 CUDA、CPU、WebGPU 后端保持算子行为一致性的框架维护者与研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13417",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-17 06:52"
+      }
+    ],
+    "footer": "以上信息均来自 llama.cpp 官方 GitHub Release，具体性能收益请以实际硬件测试为准。"
+  },
+  "candidate_count": 2
+}
