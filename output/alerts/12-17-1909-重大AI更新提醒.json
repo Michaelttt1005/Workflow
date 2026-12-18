@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-18T01:09:20.524121Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-17 | langchain-openai 1.8.11 发布：Responses API 流式自定义工具调用与持久化推理输出",
+    "overview": "本期聚焦 langchain-openai 1.8.11 版本更新。该版本为 OpenAI Responses API 增加了自定义工具调用输入的流式增量支持，并支持持久化 reasoning 输出项，同时刷新了模型配置数据并修正了推理强度等级的处理逻辑。对于使用 LangChain 构建智能体与工具调用链路的开发者，这是一次值得关注的兼容性与能力更新。",
+    "checked_sources": [
+      "GitHub Release: langchain-openai==1.8.11 (2026-12-17 17:52)"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "langchain-openai 1.8.11 发布：Responses API 支持流式自定义工具调用与持久化推理输出",
+        "what": "langchain-openai 是 LangChain 官方维护的 OpenAI 集成包，负责把 OpenAI 的模型与 API 能力接入 LangChain 的调用链、智能体和工具生态。1.8.11 版本在 OpenAI Responses API 上新增了两项能力：一是对自定义工具调用（custom tool call）的输入增量进行流式传输，二是支持持久化的 reasoning 输出项；同时刷新了模型配置数据，并修复了推理强度（reasoning effort）等级在模型配置中的保留与映射问题，涉及 GPT-6.3 Astra 与 GPT-6.1 Sol 等模型条目。",
+        "plain_explanation": "可以把 Responses API 想象成一个会边想边干活的助手：以前它调用自定义工具时，参数往往要等整段生成完才一次性交给你，现在可以像打字一样一段一段地流式返回，界面就能实时显示“正在填写参数”。而“持久化 reasoning 输出项”相当于把助手的思考记录保存下来，下次继续对话时不必从头再想，类似把草稿纸留在桌上而不是每次擦掉重写。模型配置刷新则像更新一本通讯录，删掉已经下线的模型条目，并确保每个模型支持的“思考用力程度”档位写得准确。",
+        "purpose": "解决开发者在接入 OpenAI Responses API 时遇到的两类实际问题：自定义工具调用参数无法流式呈现导致交互延迟与体验割裂，以及推理输出项在跨轮次使用时难以保留。同时通过刷新模型配置和修复推理强度映射，避免因模型下线或档位缺失导致的调用报错与配置漂移，让基于 LangChain 的智能体链路更稳定。",
+        "features": "1）支持 Responses API 自定义工具调用输入的流式增量（stream custom tool call input deltas），可实时消费工具参数片段；2）支持持久化 reasoning 输出项，便于在多轮交互中保留推理内容；3）刷新 model-profiles 模型配置数据，并移除 models.dev 中已下线模型的配置；4）修复推理强度等级在模型配置中的保留逻辑，并为 GPT-6.3 Astra、GPT-6.1 Sol 补充 reasoning effort 档位。",
+        "comparison": "暂无可信公开对比数据。候选摘要仅列出变更条目，未提供与 1.8.10 或其它集成包在延迟、吞吐、成本或评测指标上的量化对比。",
+        "who": "适合使用 LangChain 构建智能体、工具调用与多轮推理应用的开发者与平台团队，尤其是已经迁移到 OpenAI Responses API、需要流式展示工具参数或需要跨轮次保留推理输出的团队；也适合负责模型配置维护、需要跟进模型上下线与推理档位变化的工程负责人。",
+        "link": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.11",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-17 17:52"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容均来自 GitHub Release 官方变更记录；未提供的性能与成本数据不做推断。"
+  },
+  "candidate_count": 1
+}
