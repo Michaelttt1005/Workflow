@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-19T21:05:58.310724Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-19 | 端侧推理升级、RL 微调提速与 llama.cpp 量化加载优化",
+    "overview": "本期聚焦三条与推理效率和开发者落地直接相关的更新：TensorFlow Lite 向 LiteRT 迁移带来 GPU/NPU 加速与 PyTorch/LLM 端侧运行能力；Google 用 GRPO 强化学习微调 Gemma 4 31B，显著减少 BigQuery 对话分析中的思考 token 与多轮延迟；llama.cpp 新版本在 CUDA/HIP 上优化 Q2_K 到 Q8_0 的加载重定量路径。",
+    "checked_sources": [
+      "TensorFlow Blog",
+      "Google Developers Blog",
+      "GitHub Release"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "TensorFlow Lite 升级至 LiteRT：端侧 GPU/NPU 推理与 PyTorch、LLM 支持",
+        "what": "TensorFlow 官方博客发布的迁移说明，介绍自 2024 年 TensorFlow Lite 更名为 LiteRT 后，开发者升级可获得更快的 GPU 推理、专用 NPU 加速，以及运行 PyTorch 模型和端侧 LLM 的现代流水线。大多数 .tflite 模型可保持不变直接运行，Android Studio 的 LiteRT agent skill 可协助把代码迁移到新的 CompiledModel API。",
+        "plain_explanation": "可以把 LiteRT 理解成手机上的“模型播放器”升级版：以前 TensorFlow Lite 能把训练好的模型装进 App 里跑，现在 LiteRT 换上了更快的显卡通道（GPU）和专用 AI 芯片通道（NPU），还能播放 PyTorch 格式的模型甚至大语言模型。就像同一段视频，旧播放器只能软解，新播放器能调用硬件解码，画面更流畅、耗电更少；而且旧格式的视频大多不用转码就能直接播。",
+        "purpose": "解决端侧 ML 应用推理慢、无法利用 NPU、难以运行 PyTorch 模型和 LLM 的问题，让已有 TensorFlow Lite 项目以较低迁移成本获得新硬件加速能力，避免停留在不再接收新特性与性能优化的旧运行时上。",
+        "features": "1）多数 .tflite 模型无需改动即可运行，降低迁移门槛；2）通过 ML Drift 获得更快的 GPU 推理，并支持专用 NPU 加速；3）提供 CompiledModel 等现代 API，并保留现有 Interpreter 代码路径；4）LiteRT-LM 面向端侧生成式 AI 与大语言模型，支持跨平台部署到移动与边缘设备。",
+        "comparison": "候选摘要明确提到升级后可获得更快的 GPU 推理、NPU 加速以及运行 PyTorch 模型和 LLM 的能力，但未给出具体 benchmark 数值、速度倍数或成本对比，暂无可信公开对比数据。",
+        "who": "适合已在 Android/iOS 等移动端或边缘设备上部署 TensorFlow Lite 的开发者、需要端侧 LLM 与生成式 AI 能力的应用团队，以及希望把 PyTorch 模型部署到端侧的 ML 工程师。",
+        "link": "https://blog.tensorflow.org/2026/12/upgrading-from-tensorflow-lite-to.html",
+        "score": "8",
+        "source": "TensorFlow Blog",
+        "type": "官方发布",
+        "topic": "智能体与开发者平台",
+        "published": "12-18 11:00"
+      },
+      {
+        "candidate_id": "2",
+        "title": "用 GRPO 强化学习微调 Gemma 4 31B：BigQuery 对话分析思考 token 减少 44.4%",
+        "what": "Google Developers Blog 介绍如何用端到端强化学习与 Group Relative Policy Optimization（GRPO），在 Cloud TPU v6e（Trillium）上借助 Google Tunix 微调 Gemma 4 31B，用于 BigQuery Conversational Analytics。团队报告平均思考 token 减少 44.4%、多轮延迟下降 26.4%，同时整体执行准确率提升。",
+        "plain_explanation": "可以把“思考 token”理解成模型答题前在草稿纸上写的推理步骤。以前模型可能写满一整页草稿才给出答案，既慢又费算力；这次用强化学习训练后，模型学会了“少写草稿、直接抓重点”，就像学生经过练习后不再把每道题都从头推导，而是快速识别题型给出答案。结果是草稿变短、回答更快，正确率反而更高。",
+        "purpose": "解决多轮工具调用智能体在对话分析场景中推理冗长、延迟高的问题，同时提供一套可复用的架构蓝图与奖励设计策略，帮助开发者优化自己的多轮工具使用 agent，在准确率与响应速度之间取得更好平衡。",
+        "features": "1）采用 GRPO 进行端到端强化学习微调，而非仅靠监督微调；2）在 Cloud TPU v6e（Trillium）上使用 Google Tunix 完成训练；3）针对 BigQuery Conversational Analytics 的多轮对话与工具调用场景设计奖励；4）可复用的架构蓝图与奖励设计策略，便于迁移到其他多轮 agent。",
+        "comparison": "候选摘要给出明确对比：平均思考 token 减少 44.4%，多轮延迟下降 26.4%，同时整体执行准确率提升；未披露具体准确率数值、训练成本或与其他微调方法的横向对比。",
+        "who": "适合构建多轮工具调用智能体的开发者、需要降低对话分析延迟的数据平台团队，以及研究 RL 微调与奖励设计的研究者。",
+        "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+        "score": "7",
+        "source": "Google Developers Blog",
+        "type": "官方发布",
+        "topic": "智能体与开发者平台",
+        "published": "12-19 15:05"
+      },
+      {
+        "candidate_id": "4",
+        "title": "llama.cpp b13524：CUDA/HIP 上 Q2_K 加载时重定量为 Q8_0 以加速 MMQ",
+        "what": "ggml-org/llama.cpp 的 GitHub Release b13524，核心变更是 CUDA 的 MMQ 路径在加载时把 Q2_K 权重重定量为 Q8_0（PR #35103），并配套优化 HIP 侧 Q2_K 的 MMQ tile 加载、避免 scratch spill，以及在 MFMA/WMMA 上优先使用 MMQ、在 CDNA 且 ne11 > 256 时使用 hipBLAS。",
+        "plain_explanation": "Q2_K 是一种把模型权重压得很小的存储格式，省显存但直接计算时效率不高。这次改动相当于“开箱时先整理一遍”：模型加载时把 Q2_K 临时转成更适合矩阵乘法的 Q8_0 格式，之后推理就能走更快的 MMQ 通道。就像把压缩打包的零件在开工前按工位重新摆好，虽然多了一步准备，但后续装配速度更快，还减少了临时缓冲区溢出带来的额外开销。",
+        "purpose": "解决低比特量化模型（Q2_K）在 CUDA/HIP 上走 MMQ 矩阵乘法路径时加载与计算效率不佳、HIP 侧 tile 加载产生 scratch spill 的问题，让显存受限场景下使用 Q2_K 量化模型的推理更顺畅。",
+        "features": "1）CUDA 在加载时将 Q2_K 重定量为 Q8_0，用于 MMQ MMA 路径；2）使用 Q8.8 定点、pow2 scale 与 byte_perm 优化 Q2_K 到 Q8_0 的 tile 加载；3）HIP 侧用 ggml_hip_perm 避免 scratch spill，并在 MFMA/WMMA 上优先选择 MMQ；4）CDNA 架构在 ne11 > 256 时改用 hipBLAS 处理 Q2_K。",
+        "comparison": "候选摘要仅描述实现层面的优化路径与策略选择，未给出吞吐、延迟或显存占用的具体数值对比，暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA CUDA 或 AMD HIP 环境上部署 llama.cpp、使用 Q2_K 等低比特量化模型以节省显存的推理工程师与本地部署开发者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-19 13:14"
+      }
+    ],
+    "footer": "以上内容均基于候选源摘要整理，未补充候选之外的数据；具体迁移与升级请以官方文档和 release 说明为准。"
+  },
+  "candidate_count": 4
+}
