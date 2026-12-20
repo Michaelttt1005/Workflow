@@ -4819,6 +4819,16 @@
       "first_seen_at": "2026-12-20T18:12:29.761100+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13556|ggml-org/llama.cpp release b13556: opencl : use 32-bit transpose when restoring q40 bin-kernel weights (35298) assisted-",
+      "title": "ggml-org/llama.cpp release b13556: opencl : use 32-bit transpose when restoring Q40 bin-kernel weights (35298) Assisted-by: Antigravity Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13556",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-20T21:11:42+00:00",
+      "first_seen_at": "2026-12-20T23:00:05.077874+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

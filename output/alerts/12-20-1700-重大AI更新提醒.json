@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-20T23:00:03.295070Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-20 | llama.cpp 发布 b13556，修复 OpenCL 下 Q4_0 权重恢复路径",
+    "overview": "本期聚焦 llama.cpp 的 b13556 版本。该版本针对 OpenCL 后端在恢复 Q4_0 bin-kernel 权重时改用 32 位转置，属于底层推理框架的兼容性与正确性修复，对在非 NVIDIA 硬件上部署量化模型的开发者值得关注。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13556"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13556：OpenCL 恢复 Q4_0 bin-kernel 权重时改用 32 位转置",
+        "what": "这是 ggml-org/llama.cpp 的 b13556 版本发布，核心变更是 OpenCL 后端在恢复 Q4_0 bin-kernel 权重时使用 32 位转置（PR #35298）。llama.cpp 是本地运行大语言模型的 C/C++ 推理框架，支持 CPU、Metal、CUDA、OpenCL 等多种后端，Q4_0 是其常用的 4 位量化权重格式之一。该版本同时提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64/s390x 等预编译包。",
+        "plain_explanation": "可以把量化权重想象成把一本厚书压缩成更小的册子，Q4_0 就是把每个权重压到约 4 位来省内存。模型加载时，框架需要把这些压缩数据“还原”成计算能用的排列顺序，这个重排动作叫转置。此前 OpenCL 路径在还原 Q4_0 的 bin-kernel 权重时可能用错位宽，导致数据排列不对；b13556 改为用 32 位转置，相当于换用更合适的搬运工具，避免还原出来的权重错位。对普通用户来说，这影响的是在 OpenCL 设备上跑量化模型时结果是否正确、加载是否稳定。",
+        "purpose": "解决 OpenCL 后端恢复 Q4_0 bin-kernel 权重时的转置位宽问题，保证量化权重在加载阶段被正确还原，从而提升在 OpenCL 设备上运行 llama.cpp 量化模型的正确性与兼容性。对于依赖 OpenCL 在非 NVIDIA GPU 或移动设备上部署本地推理的团队，这类底层修复直接关系到模型输出是否可信。",
+        "features": "1）OpenCL 后端在恢复 Q4_0 bin-kernel 权重时改用 32 位转置；2）修复对象明确指向 Q4_0 这一 4 位量化格式的权重加载路径；3）随版本提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64/s390x 等多平台预编译产物；4）属于 llama.cpp 官方 release，可通过版本号 b13556 追溯对应 PR #35298。",
+        "comparison": "暂无可信公开对比数据。候选摘要未给出该修复前后的速度、精度或内存 benchmark，仅说明转置位宽由原实现改为 32 位。",
+        "who": "适合在 OpenCL 设备上部署 llama.cpp 的开发者、做本地量化推理的工程团队，以及维护 llama.cpp 多后端兼容性的贡献者；也适合需要追踪 Q4_0 权重加载正确性的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13556",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "多模态理解",
+        "published": "12-20 15:11"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容基于 llama.cpp 官方 release 说明；未提供的性能数据不做推断。"
+  },
+  "candidate_count": 1
+}
