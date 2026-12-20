@@ -4799,6 +4799,16 @@
       "first_seen_at": "2026-12-19T21:06:00.390314+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13547|ggml-org/llama.cpp release b13547: cuda: add launchbounds to rmsnormf32 (34667) cuda: add launchbounds to rmsnormf32 rms",
+      "title": "ggml-org/llama.cpp release b13547: CUDA: add launchbounds to rmsnormf32 (34667) CUDA: add launchbounds to rmsnormf32 rmsnormf32 is launched with up to 1024 threads per block,",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13547",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-20T12:57:58+00:00",
+      "first_seen_at": "2026-12-20T13:59:56.064385+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
