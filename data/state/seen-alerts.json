@@ -4809,6 +4809,16 @@
       "first_seen_at": "2026-12-20T13:59:56.064385+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13548|ggml-org/llama.cpp release b13548: cuda: mmq re-quant iq2xs to q80 on load (35243) cuda: re-quantize iq2xs to q80 on loa",
+      "title": "ggml-org/llama.cpp release b13548: CUDA: MMQ re-quant iq2xs to q80 on load (35243) cuda: re-quantize IQ2XS to Q80 on load for MMQ MMA path cuda: document IQ2XS byte permutat",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13548",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-20T14:22:49+00:00",
+      "first_seen_at": "2026-12-20T18:12:29.761100+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
