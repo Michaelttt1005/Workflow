@@ -4829,6 +4829,26 @@
       "first_seen_at": "2026-12-20T23:00:05.077874+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13565|ggml-org/llama.cpp release b13565: cuda: add a mulmat path for very small k (35314) cuda: add a mulmat path for very sma",
+      "title": "ggml-org/llama.cpp release b13565: CUDA: add a mulmat path for very small K (35314) CUDA: add a mulmat path for very small K Assisted-by: Claude Opus 5.5 CUDA: small-K mulma",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13565",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-21T09:43:39+00:00",
+      "first_seen_at": "2026-12-21T11:26:37.248338+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/mlflow/mlflow/releases/tag/v3.19.0|mlflow 3.19.0",
+      "title": "MLflow 3.19.0",
+      "url": "https://github.com/mlflow/mlflow/releases/tag/v3.19.0",
+      "source": "GitHub Release: mlflow/mlflow",
+      "published_at": "2026-12-21T05:24:01+00:00",
+      "first_seen_at": "2026-12-21T11:26:37.248389+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
