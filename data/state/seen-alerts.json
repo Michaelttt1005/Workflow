@@ -4849,6 +4849,26 @@
       "first_seen_at": "2026-12-21T11:26:37.248389+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13578|ggml-org/llama.cpp release b13578: llama : remove redundant dflash2 copies and repeats (35371) replace temporary contigu",
+      "title": "ggml-org/llama.cpp release b13578: llama : remove redundant DFlash2 copies and repeats (35371) Replace temporary contiguous copies with strided tensor views in DFlash2 convolu",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13578",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-21T16:12:26+00:00",
+      "first_seen_at": "2026-12-21T20:41:12.307355+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/jax-ml/jax/releases/tag/jax-v0.12.2|jax v0.12.2",
+      "title": "JAX v0.12.2",
+      "url": "https://github.com/jax-ml/jax/releases/tag/jax-v0.12.2",
+      "source": "GitHub Release: jax-ml/jax",
+      "published_at": "2026-12-21T12:26:27+00:00",
+      "first_seen_at": "2026-12-21T20:41:12.307397+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
