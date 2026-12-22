@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-22T02:58:42.447798Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-21 | llama.cpp OpenCL 后端为 flash-attention 增加磁盘缓存，减少重复编译与日志噪音",
+    "overview": "本期聚焦 llama.cpp 的 b13591 版本更新。该版本在 OpenCL 后端中把 flash-attention 程序缓存到磁盘，并记录 work-group 检查失败的结果，避免每次启动都重新编译内核。对于在 OpenCL 设备上运行本地推理的开发者，这能减少重复编译开销和重复日志输出。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13591"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13591：OpenCL 后端将 flash-attention 程序缓存到磁盘并记住 work-group 拒绝结果",
+        "what": "这是 ggml-org/llama.cpp 的 b13591 版本发布，核心变更集中在 OpenCL 后端：把 flash-attention 的编译程序缓存到磁盘，并记录某个内核在 work-group 检查中失败（即“will fall back”）的结果。此前这类内核每次启动都会被重新构建，现在会跳过重建；同时用按内核的标记抑制共享同一程序的内核重复打印日志。",
+        "plain_explanation": "可以把 OpenCL 内核编译想成每次开机都要重新组装一台机器：以前 llama.cpp 在 OpenCL 设备上跑 flash-attention 时，可能每次启动都重新编译一遍，即使某个内核编译成功却在 work-group 检查时被拒绝、最终回退，也会反复重建并反复刷日志。b13591 相当于把组装好的机器存进仓库（磁盘缓存），并把“这台机器不合规格”的结论也记下来，下次直接跳过，不再白费功夫。",
+        "purpose": "解决 OpenCL 后端中 flash-attention 程序重复编译、以及 work-group 检查失败内核被反复重建和重复记录日志的问题，降低启动与运行时的无效开销，让本地推理在 OpenCL 设备上更稳定、日志更干净。",
+        "features": "1）将 OpenCL flash-attention 程序缓存到磁盘，减少重复编译；2）记录 work-group 检查失败的结果，下次启动跳过重建；3）按内核标记抑制共享同一程序的内核重复日志；4）随版本提供 macOS Apple Silicon（arm64）与 iOS XCFramework 等预编译产物。",
+        "comparison": "暂无可信公开对比数据；候选摘要未给出与旧版本的编译耗时、启动速度或吞吐量对比。",
+        "who": "适合在 OpenCL 设备（如部分 GPU、移动端或 Apple 平台）上部署 llama.cpp 做本地推理的开发者、负责构建与打包的工程团队，以及关注 ggml 后端性能与日志可读性的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13591",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "开发者生态与数据工具",
+        "published": "12-21 19:53"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，信息均来自 llama.cpp 官方 GitHub Release；未提供的性能数据不作推断。"
+  },
+  "candidate_count": 1
+}
