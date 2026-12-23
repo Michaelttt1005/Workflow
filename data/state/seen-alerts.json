@@ -4969,6 +4969,16 @@
       "first_seen_at": "2026-12-23T17:19:24.566425+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13667|ggml-org/llama.cpp release b13667: cuda : overlap moe shared expert with in-graph cache fills in graphoptimize (35512) w",
+      "title": "ggml-org/llama.cpp release b13667: cuda : overlap MoE shared expert with in-graph cache fills in graphoptimize (35512) Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13667",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-23T20:36:23+00:00",
+      "first_seen_at": "2026-12-23T22:29:00.151450+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
