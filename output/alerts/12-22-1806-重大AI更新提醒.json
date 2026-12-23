@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-23T00:06:39.732722Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-22 | llama.cpp 连续发布三项更新：CUDA/SYCL 外积修复、MMVQ 分组优化与 Llama Chat 设置持久化",
+    "overview": "本期聚焦 llama.cpp 在 12 月 22 日连续发布的三个版本。b13638 修复了 CUDA/SYCL 后端在单列转置输入下 OUT_PROD 的 ldb 非法问题，并让 inkling2 模型直接以 OUT_PROD 计算 depth mix；b13633 将共享 src1 的 MMVQ 矩阵-向量乘分组执行；b13630 让 Llama Chat 的设置持久化到 ~/.config/llama/ui.json。三条均来自官方 GitHub Release，适合关注本地推理性能与开发者体验的团队。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13638",
+      "GitHub Release: ggml-org/llama.cpp b13633",
+      "GitHub Release: ggml-org/llama.cpp b13630"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13638：修复 CUDA/SYCL 单列转置 OUT_PROD 的 ldb 问题，inkling2 改用 OUT_PROD 计算 depth mix",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13638，包含两项核心变更：其一，在 ggml-cuda 与 ggml-sycl 后端中修复 OUT_PROD 在 src1 为单列转置（k=1）时的前导维度问题，当 nb0==nb1 时 ggml_is_transposed() 返回 false，导致 src1 的前导维度取自 nb1（值为 1），而 cuBLAS 与 oneMKL 会拒绝低于行数的 ldb，本次将 ldb 提升到最小合法值；其二，inkling2 模型在支持 OUT_PROD 的后端上直接用外积计算 depth mix，替代原先 mix() 先乘转置副本再返回 [n_queries, n_embd, n_tokens] 的路径。",
+        "plain_explanation": "可以把 OUT_PROD 想成“把一列数乘到一整张表上”，结果是一张新表。以前当这列数只有一列时，程序会误判它的“行宽”是 1，于是把 1 传给底层数学库 cuBLAS/oneMKL 当作行宽参数，而数学库要求这个参数不能小于行数，于是直接报错。本次修复相当于在只有一行或一列时，把行宽参数抬到库能接受的最小值，因为这种情况下那个维度本来就不会被真正用到。另一项改动是让 inkling2 模型直接算出最终形状 [n_embd, n_queries, n_tokens] 的结果，省掉一次转置拷贝，就像做菜时直接装盘，而不是先倒进临时碗再倒一次。",
+        "purpose": "解决 CUDA 与 SYCL 后端在特定形状下 OUT_PROD 被 cuBLAS/oneMKL 拒绝的兼容性问题，避免单列或单行转置输入触发运行时错误；同时减少 inkling2 模型 depth mix 计算中的转置拷贝，降低显存搬运与额外内存开销，让多模态模型在本地推理时更稳定、更省资源。",
+        "features": "1）ggml-cuda 与 ggml-sycl 后端在 src1 为单列转置时自动将 ldb 提升到最小合法值，兼容 cuBLAS 与 oneMKL 的校验；2）新增 test-backend-ops 中 OUT_PROD 的单列转置 b 与单行转置 b 测试用例，覆盖该边界形状；3）inkling2 模型在支持 OUT_PROD 的后端上直接以 ggml_out_prod 计算 depth mix，返回 [n_embd, n_queries, n_tokens]，不再需要转置副本与额外的 strided copy。",
+        "comparison": "候选摘要未给出与旧版本的 benchmark、速度或成本对比数据，仅说明新路径消除了转置拷贝与额外 strided copy，暂无可信公开对比数据。",
+        "who": "适合在本地或私有环境部署 llama.cpp 的推理工程师、维护 CUDA/SYCL 后端的开发者、使用 inkling2 等多模态模型的团队，以及需要为 ggml 后端补充边界形状测试的贡献者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "多模态理解",
+        "published": "12-22 15:04"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13633：CUDA 后端将共享 src1 的 MMVQ 矩阵-向量乘分组执行",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13633，核心变更是在 CUDA 后端中将共享同一 src1 的 MMVQ（量化矩阵-向量乘）调用分组执行，对应 PR #34307。该版本同时附带 macOS/iOS、Linux 等多平台预编译产物，包括 macOS Apple Silicon arm64、iOS XCFramework、Ubuntu x64/arm64 以及 s390x 等 CPU 构建。",
+        "plain_explanation": "在推理时，模型经常要用同一个输入向量去乘很多个权重矩阵，就像同一个人要依次回答很多张不同的问卷。以前每张问卷都单独跑一趟 CUDA kernel，启动开销和重复读取输入向量都会累积。分组执行相当于把共享同一份输入向量的问卷打包成一批，一次提交给 GPU，减少 kernel 启动次数和重复搬运。对普通用户来说，这意味着在 NVIDIA 显卡上跑本地模型时，这类矩阵-向量乘的调度更紧凑。",
+        "purpose": "减少 CUDA 后端中共享 src1 的 MMVQ 调用的重复调度与数据搬运开销，提升量化模型在 GPU 上的矩阵-向量乘执行效率；同时通过官方 release 提供多平台预编译包，方便开发者在 macOS、iOS 与 Linux 上直接获取构建产物进行验证。",
+        "features": "1）CUDA 后端识别共享同一 src1 的 MMVQ 矩阵-向量乘并将其分组执行；2）改动以 PR #34307 形式合入，属于官方 release 的一部分；3）随版本提供 macOS Apple Silicon arm64、iOS XCFramework、Ubuntu x64/arm64 与 s390x 等多平台预编译产物，便于跨平台测试。",
+        "comparison": "候选摘要未提供分组前后的吞吐、延迟或显存占用对比数据，暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA GPU 上部署量化模型的推理工程师、优化 llama.cpp CUDA 后端的开发者，以及需要在 macOS、iOS 或 Linux 多平台验证构建产物的团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13633",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-22 12:51"
+      },
+      {
+        "candidate_id": "3",
+        "title": "llama.cpp b13630：Llama Chat 设置持久化到 ~/.config/llama/ui.json，并加入 CSRF 与访问控制保护",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13630，核心变更对应 PR #34711：Llama Chat 的设置改为保存在 ~/.config/llama/ui.json。llama-server 通过 /storage/settings 读写该文件，且仅在 CSRF 保护之下、并限定在回环地址或携带 API key 时可用；设置存储在启动时与窗口获得焦点时读取，在设置变更后不久写入，首次写入时以当前浏览器设置为初始内容。文件只保存与默认值不同的设置，不保存 API key 与 MCP 服务器，并保留当前构建不认识的键。",
+        "plain_explanation": "以前在 Llama Chat 里调好的界面设置，换个浏览器或清掉缓存就可能丢失。现在这些设置会写进本机的一个 JSON 文件，就像把偏好记在笔记本上，下次打开时自动翻出来。为了安全，这个读写接口只在本地回环地址或带 API key 时开放，并且有 CSRF 防护，避免网页被诱导去改你的配置。文件里只记“和默认不一样”的项，不记 API key 和 MCP 服务器，所以不会把敏感信息写进磁盘；遇到新版本不认识的设置项也会原样保留，不会误删。",
+        "purpose": "让 Llama Chat 的用户设置跨会话、跨浏览器持久化，减少重复配置；同时通过 CSRF 校验、回环地址或 API key 限制、以及不落盘 API key 与 MCP 服务器等设计，避免设置接口被滥用或泄露敏感信息，并兼容不同构建版本之间的设置差异。",
+        "features": "1）设置持久化到 ~/.config/llama/ui.json，llama-server 通过 /storage/settings 读写；2）仅在 CSRF 保护下、且为回环地址或携带 API key 时允许访问；3）只保存与默认值不同的设置，不保存 API key 与 MCP 服务器，并保留当前构建不认识的键；4）在启动与窗口聚焦时读取，设置变更后不久写入，接受 API key 后会重新读取一次，且 /props 的管理员默认值不会覆盖文件中的设置。",
+        "comparison": "候选摘要未给出与旧版设置存储方式的性能或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合使用 llama-server 与 Llama Chat 的本地开发者、需要为团队统一界面默认配置的管理员，以及关注本地服务接口安全（CSRF、API key、回环地址限制）的部署人员。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13630",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-22 12:32"
+      }
+    ],
+    "footer": "以上三条均来自 ggml-org/llama.cpp 官方 GitHub Release，发布日期为 2026-12-22；具体性能收益请以本地实测为准。"
+  },
+  "candidate_count": 3
+}

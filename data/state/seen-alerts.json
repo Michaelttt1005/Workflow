@@ -4899,6 +4899,36 @@
       "first_seen_at": "2026-12-22T10:57:18.083803+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638|ggml-org/llama.cpp release b13638: inkling: use outprod for depth mix (35255) ggml-cuda, ggml-sycl : outprod with a tran",
+      "title": "ggml-org/llama.cpp release b13638: inkling: use OUTPROD for depth mix (35255) ggml-cuda, ggml-sycl : outprod with a transposed src1 of one column A transposed src1 with one c",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13638",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-22T21:04:11+00:00",
+      "first_seen_at": "2026-12-23T00:06:41.711701+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13633|ggml-org/llama.cpp release b13633: cuda: group mmvq mat-vecs that share src1 (34307) co-authored-by: praneshgo website",
+      "title": "ggml-org/llama.cpp release b13633: CUDA: group MMVQ mat-vecs that share src1 (34307) Co-authored-by: praneshgo Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13633",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-22T18:51:06+00:00",
+      "first_seen_at": "2026-12-23T00:06:41.711741+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13630|ggml-org/llama.cpp release b13630: ui: keep llama chat's settings in ~/.config/llama/ui.json (34711) ui: keep llama chat",
+      "title": "ggml-org/llama.cpp release b13630: ui: keep Llama Chat's settings in ~/.config/llama/ui.json (34711) ui: keep Llama Chat's settings in ~/.config/llama/ui.json llama-server re",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13630",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-22T18:32:05+00:00",
+      "first_seen_at": "2026-12-23T00:06:41.711771+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }
