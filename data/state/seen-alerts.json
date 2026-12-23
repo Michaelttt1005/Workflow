@@ -4929,6 +4929,46 @@
       "first_seen_at": "2026-12-23T00:06:41.711771+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13665|ggml-org/llama.cpp release b13665: ggml-cuda : use cublas instead of mmq based on ne11-analysis on sm80 (35247) ggml-cud",
+      "title": "ggml-org/llama.cpp release b13665: ggml-cuda : use cuBLAS instead of MMQ based on ne11-analysis on sm80 (35247) ggml-cuda : use cuBLAS instead of MMQ for ne11 = 256 on sm80",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13665",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-23T16:13:34+00:00",
+      "first_seen_at": "2026-12-23T17:19:24.566322+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13663|ggml-org/llama.cpp release b13663: vulkan: use larger mulmatvec workgroups for 8-bit and 16-bit weights on amd rdna3 (35",
+      "title": "ggml-org/llama.cpp release b13663: vulkan: use larger mulmatvec workgroups for 8-bit and 16-bit weights on AMD RDNA3 (35000) vulkan: use larger mulmatvec workgroups for 8-bit",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13663",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-23T15:33:51+00:00",
+      "first_seen_at": "2026-12-23T17:19:24.566364+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13662|ggml-org/llama.cpp release b13662: hip/cuda: global memory argsort for rows wider than the shared memory (35468) website",
+      "title": "ggml-org/llama.cpp release b13662: HIP/CUDA: global memory argsort for rows wider than the shared memory (35468) Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13662",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-23T14:59:01+00:00",
+      "first_seen_at": "2026-12-23T17:19:24.566396+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13661|ggml-org/llama.cpp release b13661: cuda: split long cumsum rows into segments without cub (35545) avoids cumsum one row ",
+      "title": "ggml-org/llama.cpp release b13661: CUDA: split long CUMSUM rows into segments without CUB (35545) Avoids cumsum one row being run on a signle cu Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13661",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-23T14:39:48+00:00",
+      "first_seen_at": "2026-12-23T17:19:24.566425+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

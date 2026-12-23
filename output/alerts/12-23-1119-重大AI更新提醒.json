@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-23T17:19:22.228875Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-23 | llama.cpp 一天内连发四个 GPU 后端性能补丁，覆盖 CUDA、Vulkan 与 HIP",
+    "overview": "llama.cpp 在 12 月 23 日上午连续发布 b13661 至 b13665 四个版本，全部聚焦 GPU 推理内核调优：CUDA 侧按量化类型细分 cuBLAS 与 MMQ 的切换阈值，Vulkan 侧为 AMD RDNA3 放大 8/16 位权重的矩阵向量工作组，HIP/CUDA 侧为超宽行提供全局内存 argsort，CUDA 侧把长 CUMSUM 行切段以避开单块执行。这些改动不引入新模型能力，但直接影响本地推理的吞吐与显存行为，值得自建推理服务的团队跟进。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13665",
+      "GitHub Release: ggml-org/llama.cpp b13663",
+      "GitHub Release: ggml-org/llama.cpp b13662",
+      "GitHub Release: ggml-org/llama.cpp b13661"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13665：CUDA 在 sm_80 上按量化类型细分 cuBLAS 与 MMQ 的切换阈值",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13665，核心变更在 ggml-cuda 后端：原先在 sm_80（Ampere 架构，如 A100）上只要 ne11 >= 256 就统一改用 cuBLAS 而非 MMQ，现在改为按量化类型分别设定阈值。具体为 IQ2_XS/IQ2_S/TQ1_0 取 192，Q2_0/Q4_0/Q4_1/Q5_0/Q5_1/Q3_K/Q4_K/IQ1_S/IQ4_XS/IQ4_NL/TQ2_0 取 384，Q1_0 取 512，其余类型（含未测试的 MXFP4/NVFP4）保持 256。",
+        "plain_explanation": "可以把 MMQ 和 cuBLAS 想成两条不同的搬运路线：MMQ 是 llama.cpp 自己写的专用内核，cuBLAS 是 NVIDIA 官方的高度优化库。哪条路线更快，取决于一次要处理多少行数据（ne11）以及权重被压成什么格式。以前的做法是“行数超过 256 就一律走 cuBLAS”，但不同量化格式的甜点区并不一样：IQ2_XS 这类超低比特格式在 192 行时 cuBLAS 就已经更划算，而 Q1_0 要到 512 行才值得切换。这次改动就是拿 llama-bench 的 pp（prompt processing）扫描结果，给每种格式单独画了一条分界线，避免在中间区间选错路线。",
+        "purpose": "解决 sm_80 显卡上“一刀切阈值”导致的性能损失：在 192 到 512 之间的行数区间，部分量化格式走 MMQ 更快却被强制切到 cuBLAS，另一些格式走 cuBLAS 更快却仍留在 MMQ。细分阈值后，prompt 处理阶段的吞吐更贴近各格式的实际最优解，对使用 A100 等 Ampere 卡做批量推理的团队有直接收益。",
+        "features": "1）按量化类型设置 ne11 切换阈值，覆盖 IQ2_XS、IQ2_S、TQ1_0、Q2_0、Q4_0、Q4_1、Q5_0、Q5_1、Q3_K、Q4_K、IQ1_S、IQ4_XS、IQ4_NL、TQ2_0、Q1_0 等十余种格式；2）阈值来自 llama-bench 的 pp 扫描，纯量化权重由 BF16 转换而来；3）未测试的 MXFP4/NVFP4 保守沿用 256 的默认值；4）实现风格与代码中已有的 AMD 按类型阈值保持一致，便于后续维护。",
+        "comparison": "候选摘要只说明阈值来自 llama-bench pp 扫描，未给出具体吞吐数字或与旧版本的百分比对比，因此暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA Ampere 架构（sm_80，如 A100、A30）上部署 llama.cpp 的推理工程师、自建 LLM 服务的平台团队，以及关注量化格式与内核选择策略的 ggml 贡献者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13665",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-23 10:13"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13663：Vulkan 后端为 AMD RDNA3 的 8 位与 16 位权重放大 mul_mat_vec 工作组",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13663，改动位于 Vulkan 后端：在 AMD RDNA3 显卡上，对 Q8_0、F16、BF16 三种权重的反量化路径使用更大的 mul_mat_vec 工作组（workgroup），以加速行数较少的矩阵向量乘。其他权重类型、q8_1 路径以及 MUL_MAT_ID 仍保留单 subgroup 工作组，因为实测放大后反而更慢。",
+        "plain_explanation": "矩阵向量乘是 LLM 逐 token 生成时最频繁的操作：每生成一个字，都要把权重矩阵和当前向量乘一遍。GPU 上这类计算被拆成许多“工作组”并行执行，工作组太小，显卡的算力单元就吃不饱；工作组太大，又会在某些路径上产生额外同步开销。RDNA3 上 Q8_0、F16、BF16 的反量化路径恰好属于“喂不饱”的那一类，所以这次把工作组调大；而 q8_1 和 MUL_MAT_ID 属于“调大反而慢”的那一类，就维持原样。",
+        "purpose": "提升 AMD RDNA3 显卡在 Vulkan 后端下的解码速度，尤其是使用 Q8_0、F16、BF16 权重且批量较小的场景。此前这些路径的工作组偏小，导致矩阵向量乘无法充分利用 RDNA3 的计算单元；本次按路径分别调参，在提速的同时避免拖慢其他类型。",
+        "features": "1）针对 RDNA3 的 Q8_0、F16、BF16 反量化路径启用更大的 mul_mat_vec 工作组；2）保留其他权重类型、q8_1 路径与 MUL_MAT_ID 的单 subgroup 工作组，避免回退；3）改动经过重新调参与类型覆盖范围扩展，而非一次性硬编码；4）属于 Vulkan 后端通用内核调优，不改变模型格式或 API。",
+        "comparison": "候选摘要仅说明“更大的工作组在 RDNA3 上加速了 Q8_0、F16、BF16 的少行矩阵向量乘”，并指出其他类型放大后更慢，未提供具体帧率、token/s 或与旧版本的量化对比，因此暂无可信公开对比数据。",
+        "who": "适合在 AMD RDNA3 显卡（如 RX 7000 系列）上通过 Vulkan 运行 llama.cpp 的个人开发者、本地推理爱好者，以及维护跨厂商 GPU 后端的 ggml 贡献者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13663",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "开发者生态与数据工具",
+        "published": "12-23 09:33"
+      },
+      {
+        "candidate_id": "3",
+        "title": "llama.cpp b13662：HIP/CUDA 为超出共享内存容量的宽行提供全局内存 argsort",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13662，改动在 HIP/CUDA 后端：当需要排序的行宽超过共享内存（shared memory）可容纳的范围时，argsort 改用全局内存（global memory）完成，而不是受限于共享内存容量。argsort 返回的是排序后的索引而非数值本身，常用于 top-k、采样等需要按分数取位置的操作。",
+        "plain_explanation": "argsort 可以理解为“给一列分数排名，但只输出名次对应的原始位置”。GPU 上做排序通常先把数据搬进片上共享内存，因为那里读写最快；但共享内存容量有限，一行如果有几万个元素就放不下。以前遇到这种超宽行只能受限或走不通，这次改为把数据放到显存（全局内存）里排序，相当于从“只能在小桌子上整理”变成“桌子不够大就摊到地板上整理”，虽然慢一些，但能处理任意宽度。",
+        "purpose": "解除 argsort 对行宽的上限约束，使 llama.cpp 在 HIP 与 CUDA 后端上能够处理宽度超过共享内存容量的行。这对长上下文、大词表或需要在大范围候选上做排序的算子路径尤为重要，避免因行太宽而无法执行或被迫回退。",
+        "features": "1）为 HIP 与 CUDA 两个后端同时提供全局内存 argsort 路径；2）触发条件是行宽超过共享内存可容纳范围，窄行仍走原有快路径；3）输出为索引序列，可直接服务于 top-k、采样等下游算子；4）属于内核级能力补齐，不改变上层图结构或模型接口。",
+        "comparison": "候选摘要未给出该路径与共享内存路径的耗时对比，也未提供任何 benchmark 数字，因此暂无可信公开对比数据。",
+        "who": "适合在 AMD（HIP）或 NVIDIA（CUDA）显卡上运行 llama.cpp、且需要处理超宽行排序的推理开发者，以及实现或调试 ggml 排序类算子的内核工程师。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13662",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "检索增强与向量模型",
+        "published": "12-23 08:59"
+      },
+      {
+        "candidate_id": "4",
+        "title": "llama.cpp b13661：CUDA 将长 CUMSUM 行切段，不再依赖 CUB 且避免单块执行",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13661，改动在 CUDA 后端：对较长的 CUMSUM（累积求和）行进行分段处理，且不依赖 CUB 库。摘要指出这样做的目的是避免一整行 cumsum 被放到单个 CU 上执行。",
+        "plain_explanation": "CUMSUM 就是“前缀和”：给定一串数字，输出每个位置之前所有数字的累加值，比如 [1,2,3] 变成 [1,3,6]。GPU 上做前缀和需要跨元素协作，如果一行特别长却只交给一个计算单元（CU）去跑，其余算力就闲置了。这次的做法是把长行切成若干段，让多段并行计算再合并结果，同时绕开对 CUB 库的依赖，减少外部库带来的限制。",
+        "purpose": "解决长行 CUMSUM 在 CUDA 上并行度不足的问题：单块执行会让长行成为串行瓶颈，而依赖 CUB 又增加了库层面的耦合。切段实现既提升了长行的并行度，也让该算子在 llama.cpp 内部自洽，便于在不同 CUDA 环境下稳定运行。",
+        "features": "1）对长 CUMSUM 行按段切分后并行计算；2）实现不依赖 CUB 库；3）避免整行 cumsum 落在单个 CU 上执行；4）属于 CUDA 内核级优化，不改变模型格式与上层调用方式。",
+        "comparison": "候选摘要未提供切段前后的耗时、吞吐或与 CUB 实现的性能对比，因此暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA 显卡上运行 llama.cpp 并关注长序列算子性能的推理工程师，以及研究 GPU 前缀和实现、希望减少第三方库依赖的 ggml 内核开发者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13661",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-23 08:39"
+      }
+    ],
+    "footer": "以上四条均为 ggml-org/llama.cpp 官方 GitHub Release，发布时间集中在 12-23 上午；摘要未披露具体 benchmark 数字，实际收益需在目标硬件上自行用 llama-bench 验证。"
+  },
+  "candidate_count": 4
+}
