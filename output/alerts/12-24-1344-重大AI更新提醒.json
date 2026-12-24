@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-24T19:44:51.614451Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-24 | llama.cpp 服务端新增 embeddings pool span API，并修复 pool_groups 请求被拆批导致 500 的问题",
+    "overview": "本期聚焦 llama.cpp 的一次服务端更新：新增 embeddings pool span API，同时修正了在因果模型上使用 --pooling last 时，pool_groups 请求因 prompt 被拆成多个批次而失败的问题。该更新对自建 embedding 服务、RAG 检索和批量向量化流水线的开发者具有直接影响。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13699"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13699：服务端新增 embeddings pool span API，并修复 pool_groups 请求拆批导致的 500 错误",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release（b13699），核心变更是为 llama.cpp server 增加 embeddings pool span API，并调整 pool_groups 请求的处理逻辑：当使用 --pooling last 的因果模型时，不再把 prompt 拆成多个批次，而是要求 prompt 在一个批次内完成，从而避免批次间 span 被下一次 decode 清空后请求返回 500。",
+        "plain_explanation": "可以把 embedding 理解成把一段文字压成一串数字，方便做搜索、聚类或推荐。llama.cpp 的 server 现在支持按“池化区间（pool span）”来取向量，也就是你可以指定一段文本里哪些位置参与汇总，而不是只能整段一起算。另一个修复更直观：以前处理 pool_groups 请求时，如果文本太长被切成几批，第一批算出的区间信息会在下一批解码时被清掉，导致请求直接报 500；现在要求这类请求的 prompt 必须放进一个批次，和 mean、cls 池化的处理方式保持一致，避免中途丢状态。",
+        "purpose": "解决自建 embedding 服务中按区间提取向量和批量分组请求的稳定性问题，让使用 llama.cpp 做 RAG、语义检索、文本聚类或批量向量化的服务端调用更可靠，减少因长 prompt 拆批引发的 500 失败。",
+        "features": "1）新增 embeddings pool span API，支持在 embedding 请求中指定池化区间；2）修复 pool_groups 请求在 --pooling last 因果模型下被拆批后 span 被清空的问题；3）要求 pool_groups 的 prompt 适配单批次，与 mean、cls 池化行为对齐；4）随 release 提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64 CPU 等预编译产物。",
+        "comparison": "暂无可信公开对比数据；候选摘要仅说明该版本修复了拆批导致的 500 错误，未给出吞吐、延迟或精度对比。",
+        "who": "适合基于 llama.cpp 自建 embedding 服务的后端开发者、做 RAG 与语义检索的团队、需要在本地或私有环境批量向量化的数据科学工程师，以及关注 llama.cpp server API 演进的开源贡献者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13699",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-24 12:59"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，信息均来自 llama.cpp 官方 release 页面；未做额外性能推断。"
+  },
+  "candidate_count": 1
+}

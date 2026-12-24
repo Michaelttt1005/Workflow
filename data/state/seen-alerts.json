@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://arxiv.org/abs/2605.22819v1|cambrian-p: pose-grounded video understanding",
-      "title": "Cambrian-P: Pose-Grounded Video Understanding",
-      "url": "https://arxiv.org/abs/2605.22819v1",
-      "source": "arXiv cs.CV",
-      "published_at": "2026-05-21T17:59:45+00:00",
-      "first_seen_at": "2026-05-22T18:20:01.286097+00:00",
-      "score": 9,
-      "alert_sent": false
-    },
-    {
       "key": "https://arxiv.org/abs/2605.22781v1|deltabox: scaling stateful ai agents with millisecond-level sandbox checkpoint/rollback",
       "title": "DeltaBox: Scaling Stateful AI Agents with Millisecond-Level Sandbox Checkpoint/Rollback",
       "url": "https://arxiv.org/abs/2605.22781v1",
@@ -4997,6 +4987,16 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2026-12-24T12:27:17+00:00",
       "first_seen_at": "2026-12-24T13:03:28.372008+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13699|ggml-org/llama.cpp release b13699: server: add embeddings pool span api (34451) server: add embeddings pool span api ser",
+      "title": "ggml-org/llama.cpp release b13699: server: add embeddings pool span api (34451) server: add embeddings pool span api server: do not split the prompt of a poolgroups request",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13699",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-24T18:59:47+00:00",
+      "first_seen_at": "2026-12-24T19:44:53.324229+00:00",
       "score": 7,
       "alert_sent": true
     }
