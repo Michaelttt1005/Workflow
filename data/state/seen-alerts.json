@@ -4979,6 +4979,26 @@
       "first_seen_at": "2026-12-23T22:29:00.151450+00:00",
       "score": 7,
       "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13688|ggml-org/llama.cpp release b13688: models : add glm-5.4 text support (35707) models : add glm-5.4 text support assisted-",
+      "title": "ggml-org/llama.cpp release b13688: models : add GLM-5.4 text support (35707) models : add GLM-5.4 text support Assisted-by: Codex glm-loop : place shared layers once and gat",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13688",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-24T13:02:10+00:00",
+      "first_seen_at": "2026-12-24T13:03:28.371910+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13685|ggml-org/llama.cpp release b13685: ggml : add hggc backend (34899) ggml : add ppu backend enable ppu inference through t",
+      "title": "ggml-org/llama.cpp release b13685: ggml : add HGGC backend (34899) ggml : add PPU backend Enable PPU inference through the HGGC runtime and ACBLAS",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13685",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-24T12:27:17+00:00",
+      "first_seen_at": "2026-12-24T13:03:28.372008+00:00",
+      "score": 7,
+      "alert_sent": true
     }
   ]
 }

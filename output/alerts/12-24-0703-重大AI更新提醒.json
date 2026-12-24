@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-24T13:03:25.552100Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-24 | llama.cpp 同日发布 GLM-5.4 文本支持与 HGGC 后端",
+    "overview": "llama.cpp 在 12 月 24 日连续发布两个版本：b13688 为 GLM-5.4 文本模型加入推理支持并优化共享层与稀疏注意力路径，b13685 新增 HGGC 后端以通过 HGGC 运行时和 ACBLAS 启用 PPU 推理。两条更新都来自官方 GitHub Release，直接影响本地与自托管推理的模型覆盖面和硬件适配范围。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13688",
+      "GitHub Release: ggml-org/llama.cpp b13685"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13688 新增 GLM-5.4 文本支持并优化共享层与稀疏注意力",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13688，核心变更是为 GLM-5.4 文本模型加入支持（PR #35707），同时调整 glm-loop 的共享层放置与稀疏注意力实现：按物理层数进行 GPU 放置与显存拟合，第二遍计算保留在源设备并使用相同的 RoPE 缩放，单 token 解码时先聚合打包的 key 再追加窗口，并对批处理的稀疏注意力 mask 做边界约束。",
+        "plain_explanation": "可以把 llama.cpp 想成一个能在各种显卡和电脑上跑大模型的通用引擎。这次它学会了一种新模型 GLM-5.4 的“读法”，并且改进了这类模型内部一种叫共享层的结构：以前可能把同一份权重在多个位置重复摆放，现在只放一次，省显存也省搬运。稀疏注意力则像查资料时只翻相关几页而不是整本书，新版本在单 token 解码时先把需要的 key 聚拢再处理，在批量请求时则用带边界的 mask 限制查找范围，避免越界和多余计算。",
+        "purpose": "解决 GLM-5.4 文本模型此前无法在 llama.cpp 中加载推理的问题，并降低 glm-loop 架构在 GPU 上的显存占用与调度开销，让本地部署这类模型更可行、更稳定。",
+        "features": "1) 新增 GLM-5.4 文本模型支持，可直接通过 llama.cpp 加载推理；2) 共享层只放置一次，并按物理层数做 GPU 放置与显存拟合；3) 第二遍计算保留在源设备并沿用相同 RoPE 缩放；4) 单 token 解码先聚合打包 key 再追加窗口，批处理使用有界稀疏注意力 mask，多序列上下文切换时保留 mask 路径以避免调度器重复预留计算图。",
+        "comparison": "暂无可信公开对比数据；候选摘要未给出与旧版本或其他推理框架的速度、显存或精度 benchmark。",
+        "who": "适合在本地或自托管环境部署 GLM 系列模型的开发者、需要为 llama.cpp 适配新模型架构的贡献者，以及关注稀疏注意力与共享层显存优化的推理基础设施团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13688",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-24 07:02"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13685 新增 HGGC 后端，通过 HGGC 运行时与 ACBLAS 启用 PPU 推理",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13685，核心变更是新增 HGGC 后端（PR #34899）：通过 HGGC 运行时和 ACBLAS 启用 PPU 推理，复用 CUDA kernel 并加入后端注册、构建支持与对 NVIDIA 专属路径的回退；后端按 HGGC 运行时而非 PPU 硬件命名，同时更新构建选项、厂商守卫与后端发现逻辑，并要求 CMake 3.20 以支持 Makefile DEPFILE。",
+        "plain_explanation": "llama.cpp 支持多种硬件后端，就像同一套软件可以插不同型号的“发动机”。这次新增的 HGGC 后端让 PPU 这类硬件也能跑推理：它借用已有的 CUDA kernel 作为计算积木，再通过 HGGC 运行时和 ACBLAS 把积木接到新硬件上。对于只在 NVIDIA 上才有的特殊路径，代码会走回退分支，避免在其他厂商构建时误触发；同时把 HGGC 专属的 MMQ 调度隔离出来，防止影响其他后端。",
+        "purpose": "让使用 PPU 硬件的用户能够通过 HGGC 运行时在 llama.cpp 中运行推理，同时保持对现有 CUDA、HIP 等后端的兼容，降低新硬件接入的构建与维护成本。",
+        "features": "1) 新增 HGGC 后端，通过 HGGC 运行时与 ACBLAS 启用 PPU 推理；2) 复用 CUDA kernel，并提供后端注册、构建支持与 NVIDIA 专属路径回退；3) 按 HGGC 运行时命名后端，同步更新构建选项、厂商守卫与后端发现；4) 隔离 HGGC 专属 MMQ 调度，要求 CMake 3.20 并支持 Makefile DEPFILE，同时指定 HGGC 代码负责人。",
+        "comparison": "暂无可信公开对比数据；候选摘要未给出 HGGC 后端与 CUDA、HIP 等后端在吞吐、延迟或成本上的对比。",
+        "who": "适合使用 PPU 硬件并希望在 llama.cpp 上运行推理的团队、负责 ggml 后端适配与构建系统的开发者，以及需要评估新硬件推理可行性的基础设施工程师。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13685",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-24 06:27"
+      }
+    ],
+    "footer": "以上内容均基于 2026-12-24 的 llama.cpp 官方 GitHub Release 候选摘要整理，未补充候选之外的数据。"
+  },
+  "candidate_count": 2
+}
