@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-25T12:55:45.626196Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-25 | vLLM v0.36.0 发布：Qwen4 MoE 多硬件支持与 FP8-KV 注意力",
+    "overview": "vLLM 发布 v0.36.0，包含 1,055 个提交、427 位贡献者（其中 107 位新贡献者）。本次更新重点扩展了 Qwen4 MoE 在 NVIDIA、AMD ROCm 与 Intel XPU 上的支持，并加入 Amazon-FMR Ergo、Molmo3 多模态、Cohere Transcribe 2.0 等新模型，同时强化了注意力、KV cache 与投机解码能力。",
+    "checked_sources": [
+      "GitHub Release: vllm-project/vllm v0.36.0"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "vLLM v0.36.0 发布：Qwen4 MoE 多硬件支持、Molmo3 多模态与 FP8-KV 注意力",
+        "what": "vLLM 是一个面向大语言模型与多模态模型的高吞吐推理与服务框架，v0.36.0 是其官方发布版本，包含 1,055 个提交、427 位贡献者（107 位新贡献者）。该版本新增 Qwen4 MoE 在 NVIDIA、AMD ROCm 和 Intel XPU 上的支持，并附带 RedHat NVFP4 与 DGX Spark 配方；同时加入 Amazon-FMR Ergo、Molmo3 多模态、Cohere Transcribe 2.0、Sirocco-ASR-v1、SigLIP2 NaFlex embeddings、Alpamayo 2 Edge、OmniEVIE-4B、Kanana-2-v-decide、NemotronForDecision、Inkling 2 Small（ROCm）与 Nemotron 3 Nano Omni（CPU）等模型支持。",
+        "plain_explanation": "可以把 vLLM 理解成一个“模型服务引擎”：你训练好或下载好一个大模型后，需要把它部署成能同时响应很多请求的服务，vLLM 就负责这件事。这次更新相当于给这个引擎加装了一批新的“适配器”，让它能跑更多新模型，比如 Qwen4 MoE 这种混合专家模型，以及 Molmo3 这种能看图的多模态模型；还让它在 NVIDIA、AMD、Intel 等不同显卡或加速卡上都能工作。另外，FP8-KV 注意力这类改动，可以类比为把模型运行时占用的“记忆本”压缩得更小，从而在同样硬件上服务更多请求。",
+        "purpose": "解决新模型上线后推理框架适配滞后的问题，让团队能在多种硬件平台上部署 Qwen4 MoE、多模态模型和语音模型，并通过注意力与 KV cache 优化降低显存占用、提升服务吞吐，减少自建推理服务的工程成本。",
+        "features": "1）Qwen4 MoE 跨 NVIDIA、AMD ROCm、Intel XPU 支持，含 RedHat NVFP4 与 DGX Spark 配方；2）Amazon-FMR Ergo 在 NVIDIA 与 AMD MI350X/MI355X 上支持 Hopper Humming MXFP4xBlockFP8、融合 QK-norm/RoPE/KV-insert 与专用 decode；3）Molmo3 多模态、Cohere Transcribe 2.0、Sirocco-ASR-v1、SigLIP2 NaFlex embeddings 等新模型接入；4）Hopper SM90 上通过 FlashAttention 4 实现原生 FP8-KV 注意力，并支持 NVFP4 KV cache。",
+        "comparison": "候选摘要未给出与上一版本或其他推理框架的吞吐、延迟、显存占用或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合需要自建大模型推理服务的平台工程师、MLOps 团队、模型部署与推理优化研究者，以及希望在 NVIDIA、AMD、Intel 多硬件上运行 Qwen4 MoE、多模态与语音模型的团队。",
+        "link": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "多模态理解",
+        "published": "12-25 04:21"
+      }
+    ],
+    "footer": "本期仅收录 1 条高可信官方发布；性能与成本对比以官方后续基准为准。"
+  },
+  "candidate_count": 1
+}
