@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-27T17:41:59.372591Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-27 | llama.cpp 两项 CUDA 推理内核更新，聚焦小矩阵与广播矩阵乘性能",
+    "overview": "本期关注 llama.cpp 连续发布的两项 CUDA 内核优化：一项针对列数很少的“瘦长矩阵”矩阵乘，另一项针对沿第 3 维广播的批量矩阵乘。两者都直接作用于本地大模型推理的 GPU 计算路径，对使用 NVIDIA GPU 运行 llama.cpp 的开发者具有实际意义。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13732",
+      "GitHub Release: ggml-org/llama.cpp b13731"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13732：CUDA 新增面向少列瘦长矩阵的 mul_mat 内核",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release b13732，核心变更是在 CUDA 后端为列数很少的瘦长矩阵新增 mul_mat 内核，覆盖 BF16、F16、F32 权重与输入。具体包括 gemv16 路径（单列 src1、BF16 权重、16 字节加载、每权重行 1 到 8 个 warp，并保证每个 SM 至少 2 个 block）以及 small-M 路径（最多 256 个权重行、2 到 16 列，每行和 K 切片一个 warp，切片由第二个内核累加）。两条路径均接收 F32 或 BF16 的 src1 与 dst，且仅用于 NVIDIA GPU。",
+        "plain_explanation": "可以把矩阵乘想象成“用一张权重表去乘一小批输入”。当输入只有一两列时，传统内核一次搬运的数据太少，GPU 的很多计算单元在空等，就像让一整队工人只搬一块砖。这次更新专门为这种“窄输入”场景重新安排了搬运方式：gemv16 让每个线程一次读 16 字节，并保证每个 GPU 计算单元都有足够多的任务块；small-M 则把权重行和 K 维切片拆给不同 warp 并行计算，再用第二个内核把部分结果加起来。这样即使输入很窄，GPU 也能保持较高的数据吞吐。",
+        "purpose": "解决 llama.cpp 在 CUDA 上处理少列矩阵乘时并行度不足、数据在途字节数偏少的问题，从而改善小批量推理、单序列生成以及短行权重矩阵等场景的 GPU 利用率，减少计算单元空转。",
+        "features": "1）新增 gemv16 内核，面向单列 src1 与 BF16 权重，采用 16 字节加载并按权重行分配 1 到 8 个 warp；2）新增 small-M 内核，面向最多 256 个权重行、2 到 16 列的矩阵，每行与 K 切片一个 warp，切片结果由第二个内核归约；3）两条路径同时支持 F32 与 BF16 的 src1 和 dst；4）通过保证每个 SM 至少 2 个 block 来提升占用率，且仅适用于 NVIDIA GPU。",
+        "comparison": "候选摘要未给出与旧内核的 benchmark、速度或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA GPU 上部署 llama.cpp 的推理工程师、本地大模型开发者，以及关注 CUDA 内核并行度与低批量推理性能的底层优化研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13732",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-27 08:31"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13731：CUDA 对第 3 维广播的 MUL_MAT 改用 strided batched GEMM",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release b13731，核心变更是在 CUDA 后端处理沿第 3 维广播的批量 MUL_MAT 时，改用 cublasGemmStridedBatchedEx。此前当批量指针未按 16 字节对齐时，带广播的批量 MUL_MAT 会为每个矩阵单独调用一次 cublasGemmEx；现在若 src0 仅沿第 3 维广播，每个第 3 维索引都是规则的跨步批量，因此可按索引合并为一次 strided batched GEMM 调用。该检查位于普通 strided batch 之后，因此对齐的批量指针也能命中此路径。",
+        "plain_explanation": "假设要同时对 8192 个小矩阵做乘法，每个矩阵只有 4 个元素。旧做法是逐个矩阵调用一次 cuBLAS，就像给 8192 个包裹分别叫一次快递，调度开销远大于实际搬运。新做法发现这些矩阵在内存中按固定间隔排列，于是用一次“跨步批量”调用把整批任务交给 cuBLAS，相当于一次叫来一辆车装走所有包裹。摘要提到，在 48 条序列的 prefill 场景下，逐矩阵调用 cuBLAS 曾占到 prefill 时间的 43%，说明这类调度开销确实可观。",
+        "purpose": "减少批量矩阵乘中逐矩阵调用 cuBLAS 带来的调度开销，尤其针对 Qwen4 PLE conv 这类在 CUDA 上走 BF16 内核（im2col + MUL_MAT，8192 x n_seqs 个 4 元素矩阵）的路径，提升 prefill 阶段的执行效率。",
+        "features": "1）对仅沿第 3 维广播的 MUL_MAT 使用 cublasGemmStridedBatchedEx，按第 3 维索引合并批量调用；2）在普通 strided batch 检查之后判断该情形，因此对齐的批量指针同样受益；3）针对批量指针未 16 字节对齐时退化为逐矩阵 cublasGemmEx 的问题进行优化；4）覆盖 Qwen4 PLE conv 在 CUDA 上的 BF16 内核路径。",
+        "comparison": "候选摘要明确提到：在 48 条序列的 prefill 场景下，逐矩阵调用 cuBLAS 的成本占 prefill 时间的 43%；更新后改为每个第 3 维索引一次 strided batched GEMM 调用。摘要未给出更新后的具体加速倍数或端到端耗时，暂无可信公开对比数据。",
+        "who": "适合在 NVIDIA GPU 上运行 llama.cpp 并进行批量 prefill 的推理工程师、模型部署团队，以及研究批量矩阵乘与 cuBLAS 调度开销的 CUDA 开发者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13731",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-27 06:22"
+      }
+    ],
+    "footer": "以上内容均基于候选 GitHub Release 摘要整理，未补充外部 benchmark 或价格数据；实际收益请以本地硬件与负载实测为准。"
+  },
+  "candidate_count": 2
+}
