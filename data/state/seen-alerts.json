@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://arxiv.org/abs/2605.22374v1|guiding multi-objective genetic programming with description length improves symbolic regression solutions",
-      "title": "Guiding Multi-Objective Genetic Programming with Description Length Improves Symbolic Regression Solutions",
-      "url": "https://arxiv.org/abs/2605.22374v1",
-      "source": "arXiv stat.ML",
-      "published_at": "2026-05-21T12:07:05+00:00",
-      "first_seen_at": "2026-05-22T18:20:01.286097+00:00",
-      "score": 9,
-      "alert_sent": false
-    },
-    {
       "key": "https://developers.googleblog.com/google-tensor-sdk-beta-with-litert/|google tensor sdk beta with litert",
       "title": "Google Tensor SDK Beta with LiteRT",
       "url": "https://developers.googleblog.com/google-tensor-sdk-beta-with-litert/",
@@ -4997,6 +4987,16 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2026-12-27T12:22:19+00:00",
       "first_seen_at": "2026-12-27T17:42:02.551201+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13734|ggml-org/llama.cpp release b13734: cuda: workaround for unroll bug in nvcc website",
+      "title": "ggml-org/llama.cpp release b13734: CUDA: workaround for unroll bug in nvcc Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13734",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-27T17:43:45+00:00",
+      "first_seen_at": "2026-12-27T21:47:01.741909+00:00",
       "score": 7,
       "alert_sent": true
     }

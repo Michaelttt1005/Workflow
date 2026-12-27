@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-27T21:46:59.795301Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-27 | llama.cpp 发布 CUDA 编译器规避补丁，修复 nvcc 循环展开缺陷",
+    "overview": "本期聚焦 llama.cpp 的最新官方 release：针对 nvcc 在 CUDA 内核循环展开上的已知缺陷加入规避方案，并同步提供 macOS/iOS、Linux 多架构预编译包。该更新属于推理基础设施层面的稳定性修复，对在 NVIDIA GPU 上部署本地大模型的开发者具有直接参考价值。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13734"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp 发布 b13734：为 nvcc 循环展开缺陷加入 CUDA 规避方案",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release（b13734），核心变更是在 CUDA 后端加入针对 nvcc 编译器循环展开（unroll）缺陷的 workaround，同时随版本发布 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64 以及 s390x 等多平台预编译二进制包。",
+        "plain_explanation": "可以把 nvcc 的循环展开缺陷理解成：编译器为了提速，把一段重复执行的代码“摊开”成多份，但摊开的方式出了错，导致算出来的结果不对或程序崩溃。llama.cpp 这次相当于在代码里绕开这个坑，让模型在 NVIDIA GPU 上推理时不再踩雷。就像一条路因为施工封了，官方临时给出绕行路线，保证车还能正常开到目的地。",
+        "purpose": "解决使用 NVIDIA CUDA 编译 llama.cpp 时可能触发的 nvcc 循环展开缺陷，避免推理结果异常或运行失败，同时让用户可以直接下载各平台预编译包，减少自行编译的成本和踩坑概率。",
+        "features": "1）在 CUDA 后端加入针对 nvcc unroll bug 的规避实现；2）同步提供 macOS Apple Silicon arm64、iOS XCFramework 预编译包；3）提供 Ubuntu x64、arm64 及 s390x 的 CPU 预编译包；4）release 中标注 macOS arm64 的 KleidiAI 选项当前为 DISABLED 状态。",
+        "comparison": "暂无可信公开对比数据；该 release 摘要未给出修复前后的性能、精度或速度 benchmark。",
+        "who": "适合在 NVIDIA GPU 上部署本地大模型推理的开发者、维护 llama.cpp 构建流水线的工程团队，以及需要跨 macOS/iOS/Linux 多平台预编译包的研究者和应用开发者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13734",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-27 11:43"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容基于 GitHub Release 摘要整理；未提供的 benchmark 与价格信息不做推断。"
+  },
+  "candidate_count": 1
+}
