@@ -1,26 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://developers.googleblog.com/google-tensor-sdk-beta-with-litert/|google tensor sdk beta with litert",
-      "title": "Google Tensor SDK Beta with LiteRT",
-      "url": "https://developers.googleblog.com/google-tensor-sdk-beta-with-litert/",
-      "source": "Google Developers Blog",
-      "published_at": "2026-05-22T18:19:32.100539+00:00",
-      "first_seen_at": "2026-05-22T18:20:01.286097+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
-      "key": "https://developers.googleblog.com/blazing-fast-on-device-genai-with-litert-lm/|blazing fast on-device genai with litert-lm",
-      "title": "Blazing fast on-device GenAI with LiteRT-LM",
-      "url": "https://developers.googleblog.com/blazing-fast-on-device-genai-with-litert-lm/",
-      "source": "Google Developers Blog",
-      "published_at": "2026-05-22T18:19:32.100539+00:00",
-      "first_seen_at": "2026-05-22T18:20:01.286097+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://developers.googleblog.com/speeding-up-ai-bringing-google-colossus-to-pytorch-via-gcsfs-and-rapid-bucket/|speeding up ai: bringing google colossus to pytorch via gcsfs and rapid bucket",
       "title": "Speeding Up AI: Bringing Google Colossus to PyTorch via GCSFS and Rapid Bucket",
       "url": "https://developers.googleblog.com/speeding-up-ai-bringing-google-colossus-to-pytorch-via-gcsfs-and-rapid-bucket/",
@@ -4997,6 +4977,26 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2026-12-27T17:43:45+00:00",
       "first_seen_at": "2026-12-27T21:47:01.741909+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13755|ggml-org/llama.cpp release b13755: model : scale the input of ssmout in plamo2 (35798) model : scale the input of ssmout",
+      "title": "ggml-org/llama.cpp release b13755: model : scale the input of ssmout in plamo2 (35798) model : scale the input of ssmout in plamo2 The input of the Mamba output projection of",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13755",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-28T14:35:56+00:00",
+      "first_seen_at": "2026-12-28T20:31:25.311934+00:00",
+      "score": 8,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13754|ggml-org/llama.cpp release b13754: cuda: refactor mmvq kernel configuration (36068) assisted-by: antigravity website",
+      "title": "ggml-org/llama.cpp release b13754: CUDA: refactor MMVQ kernel configuration (36068) Assisted-by: Antigravity Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13754",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-28T14:20:01+00:00",
+      "first_seen_at": "2026-12-28T20:31:25.312005+00:00",
       "score": 7,
       "alert_sent": true
     }

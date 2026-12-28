@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-28T20:31:22.857204Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-28 | llama.cpp 连续发布两项推理修复与 CUDA 内核重构",
+    "overview": "今日 llama.cpp 发布两个版本：b13755 修复 PLaMo 2 模型在 F16/量化权重下 ssm_out 投影溢出导致 NaN 的问题；b13754 对 CUDA MMVQ 内核配置进行重构。两项更新均面向本地推理与量化部署场景，建议使用相关模型或 CUDA 后端的团队关注。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13755",
+      "GitHub Release: ggml-org/llama.cpp b13754"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13755 修复 PLaMo 2 的 ssm_out 投影溢出 NaN 问题",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13755，核心变更是对 PLaMo 2 模型中 Mamba 输出投影 ssm_out 的输入做缩放处理。候选摘要指出，PLaMo 2 的 ssm_out 输入会增长到超过 1e10，而 matmul 无法以 half float 接收该量级：使用 F16 或量化 ssm_out 权重时，CUDA 上输出为 NaN，使用 Q8_0 时 CPU 上也会出现 NaN。由于该投影是线性的，修复方式是在投影前按每个 token 的均值幅度做除法，投影后再乘回；同时将缩放因子下限钳制为 1，避免全零输入嵌入导致除以 0 产生 NaN；对 F32 和 BF16 权重则跳过该缩放。",
+        "plain_explanation": "可以把 ssm_out 投影想象成一台只能处理“小数字”的计算器：当输入数字大到超过 1e10，计算器就报错，输出变成 NaN（不是数字）。修复思路很朴素——既然这个计算是线性的，就先把每个 token 的输入除以它自己的平均大小，让数字回到安全范围，算完再乘回去，结果不变。这就像把一大笔钱先按汇率缩小再换算，最后再放大回来。另外，如果某个 token 的输入全是 0，平均值也是 0，直接除会出错，所以把缩放因子至少设为 1，保证不会除零。",
+        "purpose": "解决 PLaMo 2 模型在 llama.cpp 中使用 F16 或量化 ssm_out 权重时，CUDA 与 CPU 上出现 NaN 输出的数值稳定性问题，让这类量化模型能够正常推理而不是产出无效结果。",
+        "features": "1）对 ssm_out 投影输入按 token 均值幅度缩放，投影后还原，保持线性等价；2）缩放因子下限钳制为 1，防止全零输入嵌入引发除零 NaN；3）对 F32 和 BF16 权重跳过缩放，避免不必要的开销；4）覆盖 CUDA 上 F16/量化权重与 CPU 上 Q8_0 两类 NaN 场景。",
+        "comparison": "候选摘要未给出修复前后的吞吐、延迟或精度 benchmark 数据，仅说明修复前在 CUDA（F16 或量化 ssm_out 权重）和 CPU（Q8_0）上输出为 NaN，修复后避免该问题；暂无可信公开对比数据。",
+        "who": "适合在 llama.cpp 上部署 PLaMo 2 或类似 Mamba 架构模型的开发者、做量化推理的工程师，以及遇到 CUDA/CPU 输出 NaN 需要排查数值稳定性的团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13755",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "检索增强与向量模型",
+        "published": "12-28 08:35"
+      },
+      {
+        "candidate_id": "2",
+        "title": "llama.cpp b13754 重构 CUDA MMVQ 内核配置",
+        "what": "这是 ggml-org/llama.cpp 的官方 release b13754，核心变更是对 CUDA 后端中 MMVQ（矩阵-向量量化）内核的配置逻辑进行重构，对应 PR #36068。该 release 同时提供 macOS Apple Silicon（arm64）、iOS XCFramework、Ubuntu x64/arm64/s390x 等多平台预编译包，供用户直接下载使用。",
+        "plain_explanation": "MMVQ 可以理解为 llama.cpp 在 GPU 上做量化矩阵乘向量运算的“发动机”。这次不是换发动机，而是重新整理发动机的“参数配置表”——把决定如何分块、如何调度线程的配置逻辑重新组织，让代码更清晰、更易维护，也为后续调优打基础。对普通用户来说，它不会改变模型能力，但会影响 CUDA 上量化推理的代码路径，因此值得在升级后做一次回归验证。",
+        "purpose": "整理 CUDA MMVQ 内核的配置方式，降低后续维护和调优的复杂度，并为使用 CUDA 后端的量化推理提供更清晰的实现基础；同时通过官方 release 提供多平台预编译产物，方便直接部署。",
+        "features": "1）重构 CUDA MMVQ 内核配置逻辑（PR #36068）；2）提供 macOS Apple Silicon arm64、iOS XCFramework 预编译包；3）提供 Ubuntu x64、arm64、s390x 等 Linux CPU 预编译包；4）作为 llama.cpp 官方 release 发布，便于版本追踪与回滚。",
+        "comparison": "候选摘要未披露重构前后的速度、显存占用或精度对比数据，仅说明这是内核配置重构；暂无可信公开对比数据。",
+        "who": "适合使用 llama.cpp CUDA 后端做量化推理的开发者、维护本地推理服务的工程团队，以及需要跟踪 llama.cpp 内核变更以评估升级风险的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13754",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "12-28 08:20"
+      }
+    ],
+    "footer": "以上信息均来自候选中的 llama.cpp 官方 GitHub Release，未补充候选之外的数据；升级前建议在自有模型与硬件上做回归验证。"
+  },
+  "candidate_count": 2
+}
