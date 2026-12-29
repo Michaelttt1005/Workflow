@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://developers.googleblog.com/speeding-up-ai-bringing-google-colossus-to-pytorch-via-gcsfs-and-rapid-bucket/|speeding up ai: bringing google colossus to pytorch via gcsfs and rapid bucket",
-      "title": "Speeding Up AI: Bringing Google Colossus to PyTorch via GCSFS and Rapid Bucket",
-      "url": "https://developers.googleblog.com/speeding-up-ai-bringing-google-colossus-to-pytorch-via-gcsfs-and-rapid-bucket/",
-      "source": "Google Developers Blog",
-      "published_at": "2026-05-22T18:19:32.100539+00:00",
-      "first_seen_at": "2026-05-22T18:20:01.286097+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://developers.googleblog.com/building-real-world-on-device-ai-with-litert-and-npu/|building real-world on-device ai with litert and npu",
       "title": "Building real-world on-device AI with LiteRT and NPU",
       "url": "https://developers.googleblog.com/building-real-world-on-device-ai-with-litert-and-npu/",
@@ -4997,6 +4987,16 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2026-12-28T14:20:01+00:00",
       "first_seen_at": "2026-12-28T20:31:25.312005+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0|diffusers 0.44.0: ideogram 4.6 dev, diffusers serve, quantization, and hybrid parallelism",
+      "title": "Diffusers 0.44.0: Ideogram 4.6 dev, diffusers serve, quantization, and hybrid parallelism",
+      "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0",
+      "source": "GitHub Release: huggingface/diffusers",
+      "published_at": "2026-12-29T05:29:41+00:00",
+      "first_seen_at": "2026-12-29T14:23:11.471124+00:00",
       "score": 7,
       "alert_sent": true
     }
