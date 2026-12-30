@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://developers.googleblog.com/building-real-world-on-device-ai-with-litert-and-npu/|building real-world on-device ai with litert and npu",
-      "title": "Building real-world on-device AI with LiteRT and NPU",
-      "url": "https://developers.googleblog.com/building-real-world-on-device-ai-with-litert-and-npu/",
-      "source": "Google Developers Blog",
-      "published_at": "2026-05-22T18:20:45.307368+00:00",
-      "first_seen_at": "2026-05-22T18:21:12.511527+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://developers.googleblog.com/a2ui-v0-9-generative-ui/|a2ui v0.9: the new standard for portable, framework-agnostic generative ui",
       "title": "A2UI v0.9: The New Standard for Portable, Framework-Agnostic Generative UI",
       "url": "https://developers.googleblog.com/a2ui-v0-9-generative-ui/",
@@ -4998,6 +4988,16 @@
       "published_at": "2026-12-29T05:29:41+00:00",
       "first_seen_at": "2026-12-29T14:23:11.471124+00:00",
       "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812|ggml-org/llama.cpp release b13812: openvino: fixes, perf improvements, speculative decoding fixes, cpu offload, npu visi",
+      "title": "ggml-org/llama.cpp release b13812: openvino: fixes, perf improvements, speculative decoding fixes, CPU offload, NPU vision input (36281) ggml-openvino : skip the compile lock",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-30T09:03:20+00:00",
+      "first_seen_at": "2026-12-30T11:29:19.912414+00:00",
+      "score": 8,
       "alert_sent": true
     }
   ]

@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-30T11:29:17.770946Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-30 | llama.cpp 发布 b13812：OpenVINO 后端修复与性能改进",
+    "overview": "本期聚焦 llama.cpp 的 b13812 版本更新。该版本针对 OpenVINO 后端修复了推测解码问题，改进了性能，并新增 CPU offload 与 NPU 视觉输入支持。其中，NPU 缓存命中时跳过编译锁的改动，可减少推理返回 token 前的等待。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13812"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13812：OpenVINO 后端修复推测解码、优化 NPU 缓存命中路径并支持 NPU 视觉输入",
+        "what": "这是 ggml-org/llama.cpp 的 b13812 版本发布，核心是 OpenVINO 后端的修复与性能改进，包括推测解码修复、CPU offload、NPU 视觉输入支持，以及 ggml-openvino 在 NPU 缓存命中时跳过编译锁的改动。",
+        "plain_explanation": "可以把 llama.cpp 想成一个能在本地电脑上运行大模型的引擎，OpenVINO 是它对接 Intel 硬件的一条通道。以前在 NPU 上跑模型时，即使模型已经缓存好、推理也结束了，程序仍可能因为别的任务正在编译模型而卡在共享锁上，导致 token 迟迟不返回。这次改动让缓存命中的情况直接跳过这把锁，就像图书馆里书已经在手边，就不必再排队等别人登记借书。",
+        "purpose": "解决 OpenVINO 后端在 NPU 缓存命中场景下的不必要等待和冗余权重扫描，同时修复推测解码问题并扩展 NPU 视觉输入能力，让本地推理更稳定、更高效。",
+        "features": "1）NPU 缓存命中时跳过共享编译互斥锁，避免缓存解码和预填充被其他后端上下文的模型编译阻塞；2）缓存命中时跳过 static_load_variants()，避免冗余的权重注册表扫描；3）修复推测解码相关问题并带来性能改进；4）新增 CPU offload 与 NPU 视觉输入支持。",
+        "comparison": "候选摘要未给出具体 benchmark、速度或成本对比数据，暂无可信公开对比数据。",
+        "who": "适合在 Intel CPU/NPU 上部署本地大模型推理的开发者、使用 llama.cpp 的工程团队，以及关注 OpenVINO 后端性能与多模态输入能力的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812",
+        "score": "8",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "多模态理解",
+        "published": "12-30 03:03"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容均来自官方 GitHub Release，未补充候选之外的数据。"
+  },
+  "candidate_count": 1
+}
