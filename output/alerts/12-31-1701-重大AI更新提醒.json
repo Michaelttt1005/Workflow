@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-31T23:01:39.647574Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "12-31 | llama.cpp v1.3.0 发布：多模型支持、MoE 磁盘缓存与持久化提示缓存",
+    "overview": "本期聚焦 llama.cpp v1.3.0 这一官方 GitHub Release。该版本一次性加入多款新模型与多模态能力，并围绕 MoE 缓存、稀疏 KV 卸载、服务化部署和提示缓存做了较大幅度的工程增强，适合本地推理与自托管服务团队关注。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp v1.3.0"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp v1.3.0 发布：新增多模型与多模态支持，扩展 MoE 磁盘缓存和持久化提示缓存",
+        "what": "llama.cpp v1.3.0 是 ggml-org 维护的本地大模型推理框架的一次官方版本更新。该版本新增 Aion Instruct、Quark、Mistral NemoChonk Nano/Flash、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2、Glimmer 1.5 以及 HY4 Flash DFly2 等模型支持，扩展了 MoE 缓存的磁盘后端主机层，加入 warmup 与自动适配、BF16 激活、稀疏 KV 卸载和持久化服务端提示缓存，并引入服务化的 llama serve、共享前缀/抢占调度、新的多模态与服务端 API、专用预分词正则引擎，以及更广的 Jinja/chat parser 更新和 Llama Chat 的语音/MCP/设置改进，同时将 ggml 更新到 v1.4.0。",
+        "plain_explanation": "可以把 llama.cpp 理解成一台“本地大模型发动机”，它负责把各种开源模型跑在你的电脑或服务器上。这次更新相当于给发动机换上了更多型号的“燃料接口”：以前不认识的模型现在能直接加载；同时把“记忆”做得更聪明——比如 MoE 模型里有很多专家模块，以前缓存放不下就只能反复重算，现在可以把一部分缓存放到硬盘上，像把不常用的书放到书架而不是堆在桌上；稀疏 KV 卸载则像只把当前对话真正需要的上下文留在显存里。持久化提示缓存意味着同一段系统提示词不用每次请求都重新计算，服务重启后也能复用，从而减少重复劳动。",
+        "purpose": "这次更新主要解决本地与自托管推理中的三类现实问题：一是新模型层出不穷、框架适配滞后；二是 MoE 大模型显存占用高、缓存容易溢出；三是服务化部署时重复计算提示词、并发调度效率低。对希望用统一框架跑多种模型、并在自有硬件上提供稳定推理服务的团队来说，这些改动直接关系到能否跑得起来、跑得省和跑得稳。",
+        "features": "1）模型与多模态覆盖扩展：新增 Aion Instruct、Quark、Mistral NemoChonk Nano/Flash、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2、Glimmer 1.5、HY4 Flash DFly2 等支持，并补充新的多模态 API；2）MoE 与显存优化：扩展 MoE 缓存的磁盘后端主机层，加入 warmup 与自动适配、BF16 激活和稀疏 KV 卸载；3）服务化与调度：引入服务化的 llama serve、共享前缀/抢占调度和持久化服务端提示缓存；4）工程细节：用专用 BPE 预分词引擎替代 std::regex 以改善 Unicode 支持并减少与 HF 的偏差，同时更新 Jinja/chat parser 与 Llama Chat 的语音、MCP 和设置能力，ggml 升至 v1.4.0。",
+        "comparison": "候选摘要未给出与其它推理框架在吞吐、延迟或成本上的量化对比，暂无可信公开对比数据；摘要中明确提到的对比性改进是专用 BPE 预分词引擎带来更好的 Unicode 支持并减少与 HF 的匹配偏差。",
+        "who": "适合在本地或自有服务器上部署开源大模型的开发者、负责推理基础设施的 MLOps/平台团队、需要多模态与 MoE 模型支持的研究者，以及希望用 llama serve 提供统一推理服务的工程团队。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "智能体与开发者平台",
+        "published": "12-31 08:33"
+      }
+    ],
+    "footer": "本期仅收录 1 条高可信官方 Release；性能与成本结论以官方后续基准为准。"
+  },
+  "candidate_count": 1
+}

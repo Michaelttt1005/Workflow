@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://developers.googleblog.com/a2ui-v0-9-generative-ui/|a2ui v0.9: the new standard for portable, framework-agnostic generative ui",
-      "title": "A2UI v0.9: The New Standard for Portable, Framework-Agnostic Generative UI",
-      "url": "https://developers.googleblog.com/a2ui-v0-9-generative-ui/",
-      "source": "Google Developers Blog",
-      "published_at": "2026-05-22T18:20:45.307368+00:00",
-      "first_seen_at": "2026-05-22T18:21:12.511527+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://github.com/mlflow/mlflow/releases/tag/v3.13.0rc0|v3.13.0rc0",
       "title": "v3.13.0rc0",
       "url": "https://github.com/mlflow/mlflow/releases/tag/v3.13.0rc0",
@@ -4998,6 +4988,16 @@
       "published_at": "2026-12-30T09:03:20+00:00",
       "first_seen_at": "2026-12-30T11:29:19.912414+00:00",
       "score": 8,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0|ggml-org/llama.cpp release v1.3.0: overview llama.cpp v1.3.0 adds aion instruct, quark, mistral nemochonk nano/flash, gl",
+      "title": "ggml-org/llama.cpp release v1.3.0: Overview llama.cpp v1.3.0 adds Aion Instruct, Quark, Mistral NemoChonk Nano/Flash, GLM-5.4, MiniCPM-o 5.5, Granite Docling V2, Glimmer 1.5 a",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2026-12-31T14:33:09+00:00",
+      "first_seen_at": "2026-12-31T23:01:41.804846+00:00",
+      "score": 7,
       "alert_sent": true
     }
   ]
