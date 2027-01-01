@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://arxiv.org/abs/2605.22820v1|integrable elasticity via neural demand potentials",
-      "title": "Integrable Elasticity via Neural Demand Potentials",
-      "url": "https://arxiv.org/abs/2605.22820v1",
-      "source": "arXiv cs.LG",
-      "published_at": "2026-05-21T17:59:47+00:00",
-      "first_seen_at": "2026-05-22T18:21:12.511527+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://arxiv.org/abs/2605.22771v1|reducing political manipulation with consistency training",
       "title": "Reducing Political Manipulation with Consistency Training",
       "url": "https://arxiv.org/abs/2605.22771v1",
@@ -4997,6 +4987,16 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2027-01-01T14:06:00+00:00",
       "first_seen_at": "2027-01-01T14:20:07.984339+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13887|ggml-org/llama.cpp release b13887: hip/cuda: getrows with one thread per value for rows of up to 32 values (36253) websi",
+      "title": "ggml-org/llama.cpp release b13887: HIP/CUDA: getrows with one thread per value for rows of up to 32 values (36253) Website",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13887",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2027-01-01T18:00:36+00:00",
+      "first_seen_at": "2027-01-01T21:55:32.258624+00:00",
       "score": 7,
       "alert_sent": true
     }

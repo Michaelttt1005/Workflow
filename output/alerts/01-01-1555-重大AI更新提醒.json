@@ -1,0 +1,31 @@
+{
+  "generated_at": "2027-01-01T21:55:30.156466Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "01-01 | llama.cpp 发布 b13887，优化 HIP/CUDA 下短行 get_rows 的并行方式",
+    "overview": "本期聚焦 llama.cpp 的一次推理内核级更新：在 HIP/CUDA 后端中，对长度不超过 32 个值的行采用“每个值一个线程”的 get_rows 实现。该改动面向本地推理中常见的嵌入查表、量化权重读取等小行宽场景，属于底层性能优化，而非新模型或新框架发布。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13887"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13887：HIP/CUDA 的 get_rows 对不超过 32 个值的行改为每值一线程",
+        "what": "这是 ggml-org/llama.cpp 的官方 GitHub Release（b13887），核心变更位于 HIP/CUDA 后端的 get_rows 算子：当一行包含的值不超过 32 个时，改为每个值分配一个线程来读取，而不是沿用原有的线程映射方式。该 release 同时附带 macOS/iOS、Ubuntu x64、Ubuntu arm64、Ubuntu s390x 等多平台预编译二进制与 XCFramework 下载。",
+        "plain_explanation": "可以把 get_rows 想成“按行号从一张大表里取数据”。比如模型做嵌入查表时，要按 token 编号取出对应的向量；如果每行只有 8 个或 16 个数，原来的线程分工可能让部分线程闲着，或者让一个线程串行处理多个值。新做法是让每个值对应一个线程，32 个值以内正好能塞进一个 warp 的宽度，取数更整齐。类比一下：原来是一个人搬一整排小箱子，现在是一人搬一个箱子，短排时反而更快。",
+        "purpose": "解决 HIP/CUDA 后端在行宽较小（≤32 个值）时 get_rows 并行度不足、线程利用率偏低的问题，让本地推理中频繁发生的嵌入查表、量化权重读取等操作在 AMD 与 NVIDIA GPU 上更高效，属于对 llama.cpp 推理性能的底层打磨。",
+        "features": "1）针对行宽不超过 32 个值的场景，采用每个值一个线程的映射，贴合 GPU warp 宽度；2）同时覆盖 HIP 与 CUDA 两个后端，AMD 与 NVIDIA 显卡均可受益；3）改动限定在 get_rows 算子内部，不改变模型格式与上层 API，升级成本低；4）release 提供 macOS Apple Silicon、iOS XCFramework、Ubuntu x64/arm64/s390x 等多平台预编译包，便于直接替换验证。",
+        "comparison": "候选摘要未给出任何 benchmark、吞吐、延迟或成本对比数据，暂无可信公开对比数据；该改动是否带来可测量的加速需以实际硬件与负载自行测试为准。",
+        "who": "适合在 AMD（HIP）或 NVIDIA（CUDA）GPU 上部署 llama.cpp 的开发者、本地推理与边缘部署团队，以及关注 ggml 算子级优化、希望验证小行宽 get_rows 性能收益的推理框架研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13887",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "01-01 12:00"
+      }
+    ],
+    "footer": "本期仅一条候选，内容为 llama.cpp 官方 release 的算子级优化；摘要未提供性能数据，相关收益请以实测为准。"
+  },
+  "candidate_count": 1
+}
