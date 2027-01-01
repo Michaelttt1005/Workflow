@@ -1,16 +1,6 @@
 {
   "seen": [
     {
-      "key": "https://github.com/mlflow/mlflow/releases/tag/v3.13.0rc0|v3.13.0rc0",
-      "title": "v3.13.0rc0",
-      "url": "https://github.com/mlflow/mlflow/releases/tag/v3.13.0rc0",
-      "source": "GitHub Release: mlflow/mlflow",
-      "published_at": "2026-05-22T07:41:13+00:00",
-      "first_seen_at": "2026-05-22T18:21:12.511527+00:00",
-      "score": 8,
-      "alert_sent": false
-    },
-    {
       "key": "https://arxiv.org/abs/2605.22820v1|integrable elasticity via neural demand potentials",
       "title": "Integrable Elasticity via Neural Demand Potentials",
       "url": "https://arxiv.org/abs/2605.22820v1",
@@ -4997,6 +4987,16 @@
       "source": "GitHub Release: ggml-org/llama.cpp",
       "published_at": "2026-12-31T14:33:09+00:00",
       "first_seen_at": "2026-12-31T23:01:41.804846+00:00",
+      "score": 7,
+      "alert_sent": true
+    },
+    {
+      "key": "https://github.com/ggml-org/llama.cpp/releases/tag/b13882|ggml-org/llama.cpp release b13882: cuda: multiply the q81 tile scales in fp32 without mma (36369) since 35431, q4k and q",
+      "title": "ggml-org/llama.cpp release b13882: CUDA: multiply the Q81 tile scales in FP32 without MMA (36369) Since 35431, Q4K and Q5K use the Q81 tile layout on devices without MMA too",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13882",
+      "source": "GitHub Release: ggml-org/llama.cpp",
+      "published_at": "2027-01-01T14:06:00+00:00",
+      "first_seen_at": "2027-01-01T14:20:07.984339+00:00",
       "score": 7,
       "alert_sent": true
     }

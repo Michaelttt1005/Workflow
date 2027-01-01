@@ -1,0 +1,31 @@
+{
+  "generated_at": "2027-01-01T14:20:04.976415Z",
+  "report": {
+    "title": "重大 AI 更新提醒",
+    "subtitle": "01-01 | llama.cpp CUDA 量化推理精度修复",
+    "overview": "本期聚焦 llama.cpp 的一次 CUDA 内核修复：在不支持 MMA 的设备上，Q8_1 tile 缩放因子改为 FP32 相乘，避免 K-quant 小值场景下 F16 精度损失。该更新对本地量化模型推理的数值稳定性有直接意义，并补充了 MUL_MAT 小值测试。",
+    "checked_sources": [
+      "GitHub Release: ggml-org/llama.cpp b13882"
+    ],
+    "entries": [
+      {
+        "candidate_id": "1",
+        "title": "llama.cpp b13882：CUDA 无 MMA 路径改用 FP32 计算 Q8_1 tile 缩放，修复 K-quant 精度损失",
+        "what": "这是 ggml-org/llama.cpp 的 GitHub Release b13882，核心变更是在 CUDA 后端不支持 MMA 的设备上，将 Q8_1 tile 的块缩放因子乘法从 F16 改为 FP32。自 #35431 起，Q4_K 与 Q5_K 在无 MMA 设备上也使用 Q8_1 tile 布局，而旧内核用 F16 相乘 src0 与 src1 的块缩放，K-quant 的乘积常低于 F16 正常范围导致精度大量丢失；本次改为 FP32 并新增小值 MUL_MAT 测试。",
+        "plain_explanation": "可以把量化模型想成用“压缩数字”存权重：每个小块有一个缩放系数，计算时要把两个系数相乘。F16 能表示的最小正常数有限，两个很小的系数一乘就可能掉到它表示不了的区间，结果被截断或归零，就像用只有两位小数的尺子量毫米级差距。本次把这一步换成范围更大的 FP32，相当于换一把更精细的尺子，小值相乘不再轻易丢精度，模型输出更接近预期。",
+        "purpose": "解决无 MMA 的 CUDA 设备上 Q4_K、Q5_K 等 K-quant 量化模型在缩放因子相乘时因 F16 下溢而损失精度的问题，使这些设备上的量化推理数值更稳定，并与 #35431 之前的 K-quant 内核及 MMA 内核的 FP32 行为保持一致。",
+        "features": "1）无 MMA 的 CUDA 路径将 Q8_1 tile 块缩放乘法改为 FP32；2）覆盖自 #35431 起在无 MMA 设备上使用 Q8_1 tile 布局的 Q4_K、Q5_K 内核；3）新增针对小数值的 MUL_MAT 测试以覆盖该精度场景；4）与既有 MMA 内核及旧 K-quant 内核的 FP32 乘法行为对齐。",
+        "comparison": "候选摘要明确说明：K-quant 内核在 #35431 之前以及 MMA 内核均使用 FP32 相乘，本次是让无 MMA 路径与它们对齐；摘要未给出具体 benchmark、速度或成本数字，暂无可信公开对比数据。",
+        "who": "适合在无 MMA 的 CUDA 设备上部署 llama.cpp 量化模型的开发者、维护本地推理服务的工程团队，以及关注 K-quant 数值精度与内核实现的研究者。",
+        "link": "https://github.com/ggml-org/llama.cpp/releases/tag/b13882",
+        "score": "7",
+        "source": "GitHub Release",
+        "type": "GitHub Release",
+        "topic": "推理性能与基础设施",
+        "published": "01-01 08:06"
+      }
+    ],
+    "footer": "本期仅收录 1 条候选，内容均来自 llama.cpp 官方 release 说明；未提供的 benchmark 与价格数据不作推断。"
+  },
+  "candidate_count": 1
+}
